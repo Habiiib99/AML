@@ -26,6 +26,7 @@ Detaljerne står i de enkelte notater i `docs/beslutninger/`. Claude Code tilfø
 | B08 | Target-spørgsmål (ressource i boliger), metrikker, KWB eller ej, endelig model | Besluttet 27.11 | ☐ |
 | B09 | Expected value: forskel mellem model og regler | Besluttet 27.11 | ☐ |
 | B10 | Grupper til error analysis | Besluttet 27.11 | ☐ |
+| B11 | Fairness: egenskab, kriterium, afbødning | Besluttet 27.11 | ☐ |
 
 ---
 
@@ -300,6 +301,41 @@ Detaljerne står i de enkelte notater i `docs/beslutninger/`. Claude Code tilfø
 - **C, også pr. sæson på validering:** endnu flere små tal. Pr. sæson vises i stedet for test.
 
 **Hjælpespørgsmål:** Hvorfor er grupper med få hotspots et problem? Hvad lærer kommunen af, at modellen er god eller dårlig til nye hotspots? Hvorfor holder vi error analysis og fairness adskilt?
+
+**Vores begrundelse (egne ord):**
+> _..._
+
+---
+
+## B11: Fairness: følsom egenskab, kriterium og afbødning
+**Rapportafsnit:** Results / Discussion
+**Beslutning:**
+- **Egenskab:** herkomst (andel indbyggere med herkomst uden for Europa, KWB 2023, delt i 3 lige store grupper). Indkomst vises ved siden af som kontrol, men afbødes ikke. Stadsdeel bruges ikke.
+- **Kriterium:** TPR pr. gruppe (equal opportunity): andel af gruppens hotspots og indbrud, der fanges ved 10 % af boligerne. Antal vises altid ved siden af (fx "5 af 16").
+- **Afbødning:** gruppe-kvoter i boligbudgettet. Kvoterne fittes kun på validering og bruges uændret på test. Hovedmålet vises før og efter.
+
+**Fakta, I kan bruge** (validering 2021-2022, før afbødning):
+- Modellen fandt 58 % af hotspots i kvarterer med lav andel uden for Europa, men 31 % i kvarterer med høj andel (5 af 16). Forskellen (0,27) var større end for rate-reglen (0,18).
+- Indkomst og herkomst følges ad (Spearman -0,71), men TPR pr. indkomstgruppe lå tættere (0,48-0,61).
+- I træning var hotspots hyppigst i kvarterer med høj andel uden for Europa (13,9 %), i validering sjældnest (5,8 %). Mønsteret er vendt (drift).
+- At blive udvalgt er en fordel (forebyggelse), men en hotspot-liste kan også stigmatisere (representational harm, L8).
+- Fairness through unawareness virker ikke: modellen bruger ingen herkomstdata, men skævheden opstår alligevel (L8).
+- **Efter afbødning (validering):** kvoterne blev 20 % / 15 % / 65 % af boligbudgettet (lav / mellem / høj andel uden for Europa). TPR-forskellen faldt fra 0,27 til 0,07 (høj andel: 7 af 16 mod 5 af 16 før).
+- **Prisen:** 28,5 færre fangede indbrud pr. sæson (160,5 → 132,0, dvs. 18,2 % → 15,0 %). Det er på niveau med rate-reglen (134,5).
+- **Ny skævhed på indkomst:** kvarterer med høj indkomst fik fundet 5 af 27 hotspots efter afbødning mod 13 af 27 før, fordi indkomst og herkomst følges ad.
+- Kvoterne er valgt på de samme valideringsdata, så resultatet efter afbødning er optimistisk.
+
+**Fravalgt:**
+- Demographic parity (selection rate): ville flytte forebyggelse væk fra hotspots.
+- Bounded group loss: svær at forklare og mest lavet til regression.
+- `ThresholdOptimizer` (øvelse 8): passer ikke til et budget i boliger, og øvelsen fitter den på test, hvilket vi ikke må.
+- Stadsdeel: for få hotspots pr. bydel (3-17).
+
+**Forbehold:**
+- Kvoter efter herkomst i en kommunal fordelingsregel er juridisk og etisk følsomt (toeslagenaffaire, Selbsts formalism- og solutionism-fælder).
+- Kvoterne bygger på 2 sæsoner med få hotspots og et vendt mønster (drift).
+
+**Hjælpespørgsmål:** Hvorfor equal opportunity og ikke demographic parity, når udvælgelse er en fordel? Hvad kostede afbødningen i fangede indbrud? Ville kommunen kunne bruge en regel med herkomst-kvoter i praksis? Hvad siger det om kvoterne, at mønsteret var vendt mellem træning og validering?
 
 **Vores begrundelse (egne ord):**
 > _..._

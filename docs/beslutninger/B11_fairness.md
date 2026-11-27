@@ -108,9 +108,13 @@ Vores udvælgelse er en **rangering med et budget i boliger**, ikke en fast thre
 - **Usikkerhed:** grupperne har 16-38 hotspots i validering, og mønsteret er vendt mellem træning og validering (drift). Skævheden kan delvist være tilfældig. Det skal stå i diskussionen.
 - **Valget er gruppens.**
 
-**Gruppens beslutning:** _(udfyldes af gruppen)_
-- Del 1 (egenskab): _..._
-- Del 2 (kriterium): _..._
-- Del 3 (afbødning): _..._
+**Gruppens beslutning:** (27.11.2026)
+- **Del 1 (egenskab):** **herkomst** (andel med herkomst uden for Europa, tertiler) er den følsomme egenskab. **Indkomst** (tertiler) vises ved siden af som kontrol, men afbødes ikke. **Stadsdeel bruges ikke** i fairness.
+- **Del 2 (kriterium):** **TPR pr. gruppe (equal opportunity)**, formidlet som andel af gruppens **hotspots** og **indbrud** fanget ved 10 % af boligerne. **Antal vises altid ved siden af andelen** (fx "5 af 16").
+- **Del 3 (afbødning):** **A, gruppe-kvoter i boligbudgettet**, fittet **kun på validering** og brugt **uændret på test**. Hovedmålet vises før og efter afbødning.
+
+**Fravalgt / forbehold:**
+- Kvoter efter herkomst i en kommunal fordelingsregel er **juridisk og etisk følsomt** (toeslagenaffaire, og Selbsts formalism- og solutionism-fælder: at et teknisk fairness-mål kan erstatte den politiske og juridiske vurdering, og at en teknisk løsning tages for en løsning på et socialt problem).
+- Kvoterne bygger på **2 sæsoner med få hotspots** (16-38 pr. gruppe) og et **vendt mønster** mellem træning og validering (drift). De kan derfor være tilfældige og virke anderledes på test.
 
 **Begrundelse med egne ord:** _(udfyldes af gruppen)_
