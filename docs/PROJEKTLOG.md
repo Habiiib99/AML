@@ -12,8 +12,8 @@ Fast format: **Hvad gjorde vi → Hvorfor → Hvad fik vi ud af det → Probleme
 Forklaret version: `expl/01_iteration_explained.ipynb`. Beslutninger: B01 og B02 (`docs/beslutninger/`).
 
 ### Hvad gjorde vi?
-1. Talte indbrud pr. kalendermåned for hele Holland (2012-2025).
-2. Lavede et udsnit for Amsterdam (517 kvarterer x 177 måneder = 91.509 rækker) og gemte det i `data/processed/`.
+1. Talte indbrud pr. kalendermåned for Amsterdam (2012-2025) og beregnede andelen i okt-mar. (Første version brugte hele Holland. Se "Oprydning: Amsterdam fra start" nedenfor.)
+2. Tjekkede, at filen kun indeholder Amsterdam (517 kvarterer x 177 måneder = 91.509 rækker), og gemte den med år og måned i `data/processed/`.
 3. Talte indbrud pr. år i Amsterdam og beregnede ændringen 2012-2019, 2019-2025 og 2012-2025.
 4. Lagde månederne sammen til mørkesæsoner (okt-mar, navngivet efter startåret) og beskrev, hvor mange indbrud et kvarter har pr. sæson (median, andel med 0, 90-percentil).
 5. Hentede KWB 2024 (`85984NED`) og KWB 2025 (`86165NED`) via CBS' API og gemte en kopi i `data/raw/`. Fandt boligkolonnen (`Woningvoorraad_35`) via CBS' egne kolonnebeskrivelser.
@@ -34,7 +34,7 @@ Forklaret version: `expl/01_iteration_explained.ipynb`. Beslutninger: B01 og B02
 ### Hvad fik vi ud af det? (fakta)
 | | |
 |---|---|
-| Sæson okt-mar | Ca. 58 % af alle indbrud. Højest i december-januar, lavest i juni |
+| Sæson okt-mar | 55,2 % af indbruddene i Amsterdam (2012-2025). Højest i januar og december, lavest i juni. (Hele Holland: ca. 58 %) |
 | Fald i Amsterdam | -74,1 % (2012-2025), -42,9 % (2012-2019), -54,7 % (2019-2025) |
 | Sparsitet | Median 5 indbrud pr. kvarter i sæson 2012, 1 fra sæson 2020. 24 % med 0 i 2012, ca. 38-39 % i 2020-2022 |
 | Kodematch | KWB 2023, 2024 og 2025: 517 af 517. KWB 2013-2022: 0 af 517 (gamle koder, 97 eller 479 kvarterer) |
@@ -123,3 +123,23 @@ Forklaret version: `expl/02_iteration_explained.ipynb`. Beslutninger: B03 og B04
 - Iteration 4 (`notebooks/03_models.ipynb`): B05 (hvilke modeller), derefter B06 (metrik til GridSearch) og B07 (hyperparametre).
 - Gruppen udfylder begrundelserne i B03 og B04 og findings-felterne i notebook 02.
 - Gruppen bekræfter fortolkningen af baseline (sidste sæsons top 41 uden reglen om mindst 2 indbrud).
+
+---
+
+## Oprydning: Amsterdam fra start (27.11.2026) _(udkast, ikke godkendt)_
+
+### Hvad gjorde vi?
+1. Notebook 00 henter nu kun Amsterdam (`BU0363`) og gemmer `data/raw/47022NED_burglary_monthly_amsterdam.csv.gz`. Hentningen af hele landet udgik.
+2. Notebook 01 bygger på Amsterdam-filen. Månedsdiagrammet og andelen for okt-mar er nu for Amsterdam (55,2 %). Gruppens finding med landstal er erstattet af tomme felter.
+3. Hele landets fil (`47022NED_burglary_monthly_buurt.csv.gz`) er fjernet med `git rm`, da intet bruger den længere.
+4. `expl/00` og `expl/01` forklarer nu: hvorfor kun Amsterdam, hvorfor sæsoner og ikke kvartaler, hvorfor sparsitetstabellen bruger antal og target bruger rate, at KWB 2024/2025 kun bruges til kodetjek og robusthedstest, og at sammenlægning af små kvarterer blev fravalgt.
+5. Notebooks 00-03 er kørt igen fra top til bund.
+
+### Problemer vi løste
+| Problem | Årsag | Løsning |
+|---|---|---|
+| En ny hentning fra CBS gav andre tal | CBS havde tilføjet oktober 2026 og revideret 36 kvarter-måneder siden 6. november | Amsterdam-filen er lavet som udsnit af den gemte landsfil fra 6. november. Notebook 00 henter kun, hvis filen mangler |
+
+### Hvad fik vi ud af det?
+- Modeltabellen er identisk med før (5.382 rækker, alle værdier ens).
+- Alle resultater i notebook 03 er uændrede.

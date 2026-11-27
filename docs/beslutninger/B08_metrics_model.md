@@ -67,6 +67,41 @@ Target er en **rate** (indbrud pr. 1.000 boliger). Modellerne er gode til at fin
 - Selv en perfekt model for vores target, (b), fanger ikke mere end (a).
 - CLAUDE.md definerer projektet som nyttigt, når "de udvalgte kvarterer fanger en større andel af sæsonens indbrud end baseline: sidste sæsons top 10 %". Det afhænger altså af, om baseline og "andel af indbrud" måles på rate eller antal.
 
+### Ekstra fakta: hvor mange boliger dækker de 41 kvarterer? (validering, gns. 2021-2022)
+Forebyggelse (belysning, låsetjek, information) sker pr. bolig, så det er relevant, hvor mange boliger de 41 kvarterer har. De 414 kvarterer har i alt 473.497 boliger (KWB 2023). I hele området var der 1,93 (2021) og 1,78 (2022) indbrud pr. 1.000 boliger.
+
+| Reference | Antal boliger i de udvalgte | Andel af alle boliger | Andel af indbrud | Fangede indbrud pr. 1.000 dækkede boliger |
+|---|---|---|---|---|
+| Baseline (sidste sæsons top 41 på rate) | 25.541 | 5,4 % | 9,0 % | 3,11 |
+| (a) Sidste sæsons top 41 på antal | 75.379 | 15,9 % | 19,9 % | 2,32 |
+| Logistisk regression R1 | 18.220 | 3,8 % | 8,8 % | 4,22 |
+| Beslutningstræ R1 | 21.491 | 4,5 % | 10,4 % | **4,25** |
+| Random forest R1 | 20.647 | 4,4 % | 9,7 % | 4,12 |
+| Gradient boosting R1 | 23.456 | 5,0 % | 10,4 % | 3,88 |
+| (b) Faktiske hotspots (perfekt rate-model, ikke muligt) | 25.302 | 5,3 % | 20,0 % | 6,99 |
+| (c) Sæsonens 41 med flest indbrud (ikke muligt) | 75.917 | 16,0 % | 32,6 % | 3,78 |
+
+- (b) har gennemsnitligt 36,5 kvarterer, fordi der var 37 og 36 hotspots (reglen om mindst 2 indbrud). Alle andre vælger 41.
+- **Antal-reglen (a) fanger flest indbrud, fordi den dækker ca. 3 gange så mange boliger** (15,9 % mod 3,8-5,0 % for modellerne).
+- **Pr. dækket bolig fanger modellerne flest indbrud** (3,88-4,25 pr. 1.000), mod 2,32 for antal-reglen og 3,11 for rate-baselinen. Gennemsnittet for hele området er ca. 1,9.
+
+### Ekstra fakta: gain-kurve med andel af boliger på x-aksen (validering, gns. 2021-2022)
+Kvartererne sorteres efter score (samme tie-regel), og boligerne lægges sammen. Figuren står i notebook 03. Som tal:
+
+| Reference | Indbrud fanget ved 5 % af boligerne | ved 10 % | ved 20 % | Hotspots fanget ved 10 % af boligerne | ved 20 % |
+|---|---|---|---|---|---|
+| (a) Sidste sæsons antal | 6,0 % | 12,6 % | 25,5 % | 8,2 % | 20,6 % |
+| Baseline (sidste sæsons rate) | 8,0 % | 15,8 % | 27,5 % | 34,3 % | 48,0 % |
+| Logistisk regression R1 | 10,4 % | 18,3 % | 29,7 % | 50,6 % | 62,3 % |
+| Beslutningstræ R1 | **11,1 %** | **18,4 %** | 29,0 % | 53,9 % | 63,0 % |
+| Random forest R1 | 10,8 % | 18,3 % | **30,6 %** | **57,5 %** | **72,5 %** |
+| Gradient boosting R1 | 10,8 % | 17,1 % | 30,3 % | 49,2 % | **72,5 %** |
+
+- Når kommunen dækker **samme antal boliger**, fanger alle 4 modeller flere indbrud end begge baselines, ved 5 %, 10 % og 20 % af boligerne.
+- Antal-reglen er svagest pr. bolig. Den fanger mange indbrud i alt, fordi den vælger store kvarterer.
+- En diagonal (samme risiko for alle boliger) ville give 5 %, 10 % og 20 %.
+- **Det ændrer spørgsmålet til del 1:** skal kommunens ressource måles i **antal kvarterer** (41) eller i **antal boliger**, der kan dækkes?
+
 ---
 
 ## Del 1: Hvilken metrik afgør modelvalget, og hvad står i resultattabellen?
