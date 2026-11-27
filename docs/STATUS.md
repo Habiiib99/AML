@@ -3,26 +3,29 @@
 > Læs denne fil **først** i hver ny session, sammen med `CLAUDE.md`. Den, der slutter en session, opdaterer den, committer og pusher.
 > Slet den før aflevering (ligesom `CLAUDE.md`).
 
-**Sidst opdateret:** 27.11.2026, af Claude Code (fairness og afbødning bygget på validering, testplan B12 klar).
+**Sidst opdateret:** 27.11.2026, af Claude Code (den ene testkørsel er gennemført).
 
 ---
 
 ## 1. Lige nu
 
 - **Branch:** `claude/iteration-5-evaluation` (pushet, ikke merget). Den bygger på `claude/iteration-4-models` → `claude/iteration-3-dataset` → `claude/iteration-2-kwb`.
-- **B09, B10 og B11 er besluttet og bygget** i `notebooks/04_evaluation_fairness.ipynb`, kun på validering 2021-2022:
-  - **B09 (expected value):** ved 10 % af boligerne fanger modellen 23,1 flere indbrud end rate-reglen og 50,8 flere end antal-reglen pr. sæson.
-  - **B10 (error analysis):** modellen finder 67 % af hotspots i små kvarterer (100-499 boliger) og 19 % i store (1000+). Nye hotspots: modellen 39 %, rate-reglen 14 %.
-  - **B11 (fairness):** herkomst. Før afbødning: 5 af 16 hotspots fundet i kvarterer med høj andel uden for Europa mod 22 af 38 med lav andel (forskel 0,27). Kvoter 20/15/65 % af boligbudgettet giver forskel 0,07, men koster 28,5 indbrud pr. sæson (18,2 % → 15,0 %, på niveau med rate-reglen 15,3 %) og **skaber en ny skævhed på indkomst** (høj indkomst: 13 af 27 → 5 af 27). Kvoterne er gemt i `data/processed/fairness_quotas_origin.csv`.
-- **Venter på gruppen: B12, testplanen** (`docs/beslutninger/B12_testplan.md`), inkl. punkt a-d i afsnit 8. **Intet er kørt på test.**
+- **B12 er godkendt** (27.11.2026, Habib Lemar Ahmad og Kenneth Blicher), og **den ene testkørsel er gennemført**: trin 9 i `notebooks/04_evaluation_fairness.ipynb`, kørt én gang fra top til bund uden fejl, commit `fd18727` ("04: single test run (approved B12)"). **Der må ikke ændres noget i model, kvoter, metrikker eller grupper herefter.**
+- Kodet blev tørtestet på validering i en kopi uden for repoet (samme tal som før), inden testen blev kørt.
+- **Testresultater (gennemsnit af 2023-2025, kun tal, ingen fortolkning):**
+  - Indbrud fanget ved 10 % af boligerne (kurve): model 16,8 %, rate-regel 14,4 %, antal-regel 12,2 %.
+  - Pr. 1.000 dækkede boliger (10 %): model 2,97, rate-regel 2,59, antal-regel 2,19.
+  - AP: model 0,184, rate-regel 0,147, antal-regel 0,100.
+  - Herkomst, hotspots fanget (10 %), model før afbødning: 28 af 54 / 8 af 31 / 3 af 22. Efter kvoter: 16 af 54 / 6 af 31 / 9 af 22.
+  - Alle tabeller står i notebook 04, trin 9.
+- **Venter på gruppen:** fortolkning af testresultaterne (findings med egne ord).
 
 ## 2. Næste skridt
 
-1. Gruppen godkender testplanen (B12) og svarer på punkt a-d.
-2. Den ene testkørsel (nyt trin 9 i notebook 04), committes med det samme.
-3. Iteration 5 afsluttes: `expl/04_iteration_explained.ipynb` og log-udkast.
-4. Iteration 6: `AML_group14_final.ipynb`.
-5. Rapporten skrives parallelt.
+1. Gruppen fortolker testresultaterne med egne ord.
+2. Iteration 5 afsluttes: `expl/04_iteration_explained.ipynb` og log-udkast for iteration 5.
+3. Iteration 6: `AML_group14_final.ipynb`.
+4. Rapporten skrives parallelt.
 
 ## 3. Besluttet: target, use case og model (B08, 27.11)
 
@@ -44,8 +47,8 @@ Indbrud pr. 1.000 dækkede boliger (top 41): logistisk regression 4,22, rate-reg
 
 ## 4. Gruppens udestående
 
-- **B12 (testplan)** skal godkendes.
-- **Begrundelser med egne ord** mangler for B01-B11 i `docs/BEGRUNDELSER.md` (og i notaterne).
+- **Fortolkning af testresultaterne** (findings med egne ord).
+- **Begrundelser med egne ord** mangler for B01-B12 i `docs/BEGRUNDELSER.md` (og i notaterne).
 - **Findings med egne ord** mangler i notebooks og forklarede notebooks (pladsholdere).
 - Projektloggen (`docs/PROJEKTLOG.md`) er udkast: iteration 2, 3, 4 og oprydningen skal godkendes.
 - Pull requests for iteration 2, 3 og 4 skal merges.
