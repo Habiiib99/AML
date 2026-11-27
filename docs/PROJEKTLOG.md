@@ -269,7 +269,8 @@ Forklaret version: `expl/04_iteration_explained.ipynb` (ikke kørt, outputs kopi
 Branch: `claude/iteration-6-final` (lavet ud fra `claude/iteration-5-evaluation`, fordi iteration 2-5 ikke var merget til `main` endnu).
 
 ### Hvad gjorde vi?
-1. Byggede `notebooks/AML_group14_final.ipynb` som én samlet notebook (89 celler) med koden fra notebook 01-04. Den kører fra top til bund på ca. 2 minutter.
+1. Byggede `notebooks/AML_group14_final.ipynb` som én samlet notebook (93 celler) med koden fra notebook 01-04. Den kører fra top til bund på ca. 5 minutter.
+5. Tilføjede efter gruppens ønske ablationen (runde 2 med de 2 KWB-features) i del B. Tallene er de samme som i notebook 03.
 2. Data indlæses fra de gemte kopier med links til CBS-tabellerne 47022NED og 85618NED. Modeltabellen bygges fra rådata og tjekkes mod `data/processed/model_table.csv` (identisk).
 3. Sammenlignede alle testtal med den ene testkørsel (`fd18727`), celle for celle.
 4. Lavede `expl/05_overblik.ipynb`: den røde tråd, beslutningerne på én side, begrænsninger og alle eksamensspørgsmål samlet. Ingen kode og ingen fortolkning af test.
@@ -281,7 +282,8 @@ Branch: `claude/iteration-6-final` (lavet ud fra `claude/iteration-5-evaluation`
 | Validerings-AP for den endelige model | Identisk (0,273) |
 | Kvoterne fittet på validering | Identiske (20 / 15 / 65 %) |
 | 18 af 19 testtabeller (gain, metrikker pr. sæson, expected value, break-even, confusion matrix, error analysis, fairness, før/efter) | Identiske med `fd18727` |
-| Feature importance-tabellen | Forskel på højst 0,0001 (4. decimal) i koefficienter og ét importance-tal |
+| Feature importance-tabellen | Forskel på højst 0,0002 (4. decimal) i koefficienter og importance. Forskellen varierer fra kørsel til kørsel |
+| Ablationen (runde 2 med KWB) | Samme CV-AP og validerings-AP som i notebook 03 |
 
 ### Problemer vi løste
 | Problem | Årsag | Løsning |
@@ -290,6 +292,6 @@ Branch: `claude/iteration-6-final` (lavet ud fra `claude/iteration-5-evaluation`
 | `time` manglede i den første version af den samlede notebook | Glemt import | Tilføjet før den endelige kørsel |
 
 ### Næste skridt
-- Gruppen beslutter, om den samlede notebook også skal have ablationen (runde 2 med KWB) og de øvrige faktaceller, som rapporten måske henviser til (se listen over udeladt indhold).
+- Gruppen tjekker, om rapporten henviser til faktaceller, der ikke er med i den samlede notebook (fx robusthedstesten i B01 eller referencepunkterne i notebook 03).
 - Rapporten skrives. Findings og begrundelser med egne ord.
 - Pull requests for iteration 2-6 skal merges.

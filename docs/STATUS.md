@@ -10,15 +10,15 @@
 ## 1. Lige nu
 
 - **Branch:** `claude/iteration-6-final` (pushet, ikke merget). Lavet ud fra `claude/iteration-5-evaluation`, fordi iteration 2-5 ikke er merget til `main` endnu.
-- **`notebooks/AML_group14_final.ipynb`** er lavet: én notebook, 89 celler, kører fra top til bund på ca. 2 minutter. Den indeholder data, target, features, baselines, de 4 tunede modeller (runde 1), den endelige model, kvoterne og testkørslen med error analysis, fairness og feature importance.
+- **`notebooks/AML_group14_final.ipynb`** er lavet: én notebook, 93 celler, kører fra top til bund på ca. 5 minutter. Den indeholder data, target, features, baselines, de 4 tunede modeller (runde 1), ablationen (runde 2 med KWB), den endelige model, kvoterne og testkørslen med error analysis, fairness og feature importance.
   - Modeltabellen bygget fra rådata er identisk med den gemte.
-  - Alle testtabeller er identiske med `fd18727`, undtagen feature importance-tabellen, hvor koefficienter og ét importance-tal afviger med højst 0,0001 (`saga` uden `random_state`).
+  - Alle testtabeller er identiske med `fd18727`, undtagen feature importance-tabellen, hvor koefficienter og importance afviger med højst 0,0002 (`saga` uden `random_state`, varierer fra kørsel til kørsel).
 - **`expl/05_overblik.ipynb`** er lavet: den røde tråd, beslutningerne, begrænsninger og alle eksamensspørgsmål samlet. Ingen kode og ingen fortolkning af test.
-- **Venter på gruppen:** skal ablationen (runde 2 med KWB) og øvrige faktaceller med i den samlede notebook? Fortolkning af testresultaterne og rapporten.
+- **Venter på gruppen:** fortolkning af testresultaterne og rapporten. Tjek om rapporten henviser til faktaceller, der ikke er med i den samlede notebook.
 
 ## 2. Næste skridt
 
-1. Gruppen tjekker listen over, hvad der er med og udeladt i den samlede notebook.
+1. Gruppen tjekker, om rapporten bruger faktaceller, der ikke er med i den samlede notebook.
 2. Rapporten skrives (findings og begrundelser med egne ord).
 3. Pull requests for iteration 2-6 merges.
 4. Før aflevering: tjeklisten i CLAUDE.md afsnit 12 (bl.a. slet `CLAUDE.md`, `CLAUDE.local.md` og `docs/STATUS.md`).
