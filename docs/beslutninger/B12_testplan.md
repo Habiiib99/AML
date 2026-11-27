@@ -55,6 +55,7 @@ Udvælgelse: inden for 10 % af boligerne. For modellen og begge regler:
 - **Efter afbødning:** kvoterne fra `fairness_quotas_origin.csv`, **uændrede**.
 - Hovedmålet (indbrud fanget, andel, pr. 1.000 dækkede boliger, hotspots fanget) **før og efter**, så prisen for fairness er synlig.
 - Indkomst vises før og efter som kontrol (afbødes ikke).
+- **Rate-reglen** pr. gruppe (herkomst og indkomst), kun som sammenligning (afbødes ikke): hotspots fanget ved 10 % af boligerne som "x af y" og som andel.
 
 ## 6. Feature importance
 - **Permutation importance** (`sklearn.inspection.permutation_importance`, som i øvelse 8) for logistisk regression på testsæsonerne, `scoring="average_precision"`, `n_repeats=30`, `random_state=0`.
@@ -112,4 +113,13 @@ Udvælgelse: inden for 10 % af boligerne. For modellen og begge regler:
 - Den nye skævhed på indkomst efter afbødning bør nævnes i rapporten uanset testresultatet. Kvoterne ændres ikke, fordi B11 er besluttet og testen skal køres med de låste valg.
 - **Valget er gruppens.**
 
-**Gruppens godkendelse af testplanen:** _(udfyldes af gruppen: dato, navn, og svar på punkt a-d)_
+**Gruppens godkendelse af testplanen:**
+
+Godkendt 27.11.2026 af Habib Lemar Ahmad og Kenneth Blicher.
+
+- **a.** Kvoterne (20/15/65 %) bruges uændret med modellen trænet på 2013-2022.
+- **b.** Ja, expected value beregnes også på test.
+- **c.** Permutation importance på test, `scoring="average_precision"`, `n_repeats=30`, `random_state=0`.
+- **d.** Indbrud pr. 1.000 dækkede boliger ved både 10 % af boligerne og top 41, med 10 % som hovedtal.
+
+**Tilføjelse (godkendt sammen med planen):** Rate-reglens hotspots fanget pr. gruppe vises kun som sammenligning (rate-reglen afbødes ikke), både for herkomst og indkomst, altid som "x af y" og som andel, ved 10 % af boligerne.
