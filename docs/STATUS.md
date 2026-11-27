@@ -3,7 +3,7 @@
 > Læs denne fil **først** i hver ny session, sammen med `CLAUDE.md`. Den, der slutter en session, opdaterer den, committer og pusher.
 > Slet den før aflevering (ligesom `CLAUDE.md`).
 
-**Sidst opdateret:** 27.11.2026, af Claude Code (den ene testkørsel er gennemført).
+**Sidst opdateret:** 27.11.2026, af Claude Code (den ene testkørsel er gennemført, expl/04 lavet).
 
 ---
 
@@ -18,12 +18,13 @@
   - AP: model 0,184, rate-regel 0,147, antal-regel 0,100.
   - Herkomst, hotspots fanget (10 %), model før afbødning: 28 af 54 / 8 af 31 / 3 af 22. Efter kvoter: 16 af 54 / 6 af 31 / 9 af 22.
   - Alle tabeller står i notebook 04, trin 9.
+- **`expl/04_iteration_explained.ipynb` er lavet** (129 celler). Den er **ikke kørt**: alle kodeceller og outputs er kopieret uændret fra testkørslen i notebook 04, så testen ikke køres igen. Øverst står en advarsel om ikke at bruge "Run All".
 - **Venter på gruppen:** fortolkning af testresultaterne (findings med egne ord).
 
 ## 2. Næste skridt
 
 1. Gruppen fortolker testresultaterne med egne ord.
-2. Iteration 5 afsluttes: `expl/04_iteration_explained.ipynb` og log-udkast for iteration 5.
+2. Iteration 5 afsluttes: log-udkast for iteration 5 i `docs/PROJEKTLOG.md` (`expl/04` er lavet).
 3. Iteration 6: `AML_group14_final.ipynb`.
 4. Rapporten skrives parallelt.
 
