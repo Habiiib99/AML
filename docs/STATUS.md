@@ -11,7 +11,7 @@
 
 - **Branch:** `claude/iteration-5-evaluation` (pushet, ikke merget). Den bygger på `claude/iteration-4-models` → `claude/iteration-3-dataset` → `claude/iteration-2-kwb`.
 - **B12 er godkendt** (27.11.2026, Habib Lemar Ahmad og Kenneth Blicher), og **den ene testkørsel er gennemført**: trin 9 i `notebooks/04_evaluation_fairness.ipynb`, kørt én gang fra top til bund uden fejl, commit `fd18727` ("04: single test run (approved B12)"). **Der må ikke ændres noget i model, kvoter, metrikker eller grupper herefter.**
-- Kodet blev tørtestet på validering i en kopi uden for repoet (samme tal som før), inden testen blev kørt.
+- Koden blev tørtestet på validering i en kopi uden for repoet (samme tal som før), inden testen blev kørt.
 - **Testresultater (gennemsnit af 2023-2025, kun tal, ingen fortolkning):**
   - Indbrud fanget ved 10 % af boligerne (kurve): model 16,8 %, rate-regel 14,4 %, antal-regel 12,2 %.
   - Pr. 1.000 dækkede boliger (10 %): model 2,97, rate-regel 2,59, antal-regel 2,19.
