@@ -1,0 +1,186 @@
+# Vores beslutninger og begrundelser (gruppe 14)
+
+Ét samlet overblik over alle beslutninger i projektet. For hver beslutning står det, vi valgte, de vigtigste fakta og det, vi fravalgte. Til sidst er der et felt, hvor **vi selv** skriver begrundelsen.
+
+**Hvorfor det er vigtigt:**
+- Rapporten skal forklare **hvad** vi gjorde og **hvorfor**, og hvorfor **ikke** alternativerne (Coen, L10). Begrundelserne her bliver til afsnittene *Data* og *Modelling*.
+- Til den mundtlige eksamen (uden AI) spørger Coen "hvorfor gjorde I det?". Kan vi skrive svaret her med egne ord, kan vi også sige det.
+- Coens AI-politik: beslutninger og fortolkninger skal være vores egne.
+
+**Sådan skriver I en god begrundelse (2-4 sætninger):**
+1. **Hvad** valgte vi?
+2. **Hvorfor**, med mindst ét tal fra fakta-boksen.
+3. **Hvorfor ikke** det vigtigste alternativ?
+4. **Hvilken begrænsning** følger med, og hvor stor er den?
+
+Detaljerne står i de enkelte notater i `docs/beslutninger/`. Claude Code tilføjer et nyt afsnit her, hver gang vi har besluttet noget, men feltet "Vores begrundelse" udfylder **kun vi**.
+
+| Nr. | Emne | Status | Begrundelse skrevet? |
+|---|---|---|---|
+| B01 | Hvilket KWB-år (boligtal) | Besluttet | ☐ |
+| B02 | Minimumsstørrelse for kvarterer | Besluttet | ☐ |
+| B03 | Definition af hotspot (top-k, ties, mindst 2 indbrud) | Besluttet | ☐ |
+| B04 | Features og relative værdier | Besluttet | ☐ |
+| B05 | Hvilke modeller | Besluttet | ☐ |
+| B06/B07 | Krydsvalidering, metrik, hyperparametre, KWB-ablation | Besluttet 27.11 | ☐ |
+| B08 | Metrikker, KWB eller ej, endelig model | Del 2 besluttet 27.11. Del 1 og 3 afventer | ☐ |
+
+---
+
+## B01: Hvilket KWB-år bruger vi til antal boliger?
+**Rapportafsnit:** Data
+**Beslutning:** Mulighed C. Antal boliger fra **KWB 2023** (CBS-tabel 85618NED) bruges som fast nævner (indbrud pr. 1.000 boliger) for alle sæsoner. KWB-kendetegn som features afventer ablationen i iteration 4.
+
+**Fakta, I kan bruge:**
+- Amsterdam fik nye kvarterkoder i 2022. Politiets data bruger de nye 517 kvarterer for alle år.
+- KWB 2013-2022 har **0 af de 517 koder** (kun 97 eller 479 gamle områder). **KWB 2023 er det første år** med de nye koder.
+- Robusthedstest: med KWB 2025 i stedet for 2023 skifter kun **22 af 3.888 labels (0,6 %)** i træningssæsonerne.
+- 4 kvarterer har lidt andre grænser i KWB 2023 end i politiets data.
+- I rigtig brug den 1. oktober ville kommunen bruge det nyeste udgivne boligtal (i dag KWB 2025) eller sit eget boligregister (BAG).
+
+**Fravalgt:**
+- **A** (ét fast år også til kendetegn med det samme): ville give leakage, fordi kendetegn fra 2023 er fremtid for 2013-2022.
+- **B** (det rigtige år for hver sæson): kræver oversættelse af gamle områder med kortdata, tager for lang tid, og fordelingen af boliger er selv et gæt.
+
+**Hjælpespørgsmål:** Hvorfor ikke B? Hvorfor 2023 og ikke 2025? Hvor stor er målefejlen, og hvordan ved vi det?
+
+**Vores begrundelse (egne ord):**
+> _..._
+
+---
+
+## B02: Minimumsstørrelse for kvarterer
+**Rapportafsnit:** Data
+**Beslutning:** Kvarterer med **under 100 boliger** (KWB 2023) udelades i alle sæsoner. **414 kvarterer** er tilbage.
+
+**Fakta, I kan bruge** (kun sæson 2013-2022):
+- Typisk grænse for top 10 % var ca. **10 indbrud pr. 1.000 boliger**. Under ca. **96 boliger** er **ét enkelt indbrud** nok til at blive hotspot.
+- Kvarterer med 1-49 boliger fik **19 % af hotspot-labels**, men havde kun **0,6 % af indbruddene**.
+- Grænsen udelader **103 kvarterer** (mest havn, erhverv og parker) og **1,0 % af indbruddene**. 30 kvarterer har 0 boliger.
+- Testsæsonerne er ikke brugt til at vælge grænsen.
+
+**Fravalgt:**
+- **Minimum 1:** for meget tilfældig støj.
+- **50:** ét indbrud er stadig nok i kvarterer med 50-99 boliger.
+- **200:** koster 126 kvarterer og 2,1 % af indbruddene. Støjen i de seneste sæsoner løses i stedet med reglen om mindst 2 indbrud (B03).
+
+**Hjælpespørgsmål:** Hvorfor netop 100? Hvad gør kommunen med de udeladte kvarterer?
+
+**Vores begrundelse (egne ord):**
+> _..._
+
+---
+
+## B03: Hvad er et hotspot præcist?
+**Rapportafsnit:** Data
+**Beslutning:**
+- Et hotspot er et af de **41 kvarterer** (10 % af 414) med højest rate pr. sæson (fast top-k).
+- Ties ved grænsen brydes med flest indbrud, derefter flest boliger. Det bruges kun til at lave target.
+- Et hotspot skal desuden have **mindst 2 indbrud** i sæsonen.
+
+**Fakta, I kan bruge** (sæson 2013-2022):
+- Ingen ties ved grænsen i nogen sæson, så tie-reglen har næsten ingen betydning.
+- Percentil-reglen gav 42 hotspots, fast top-k giver 41. Det samme antal, som kommunen vælger.
+- Reglen om mindst 2 indbrud fjerner **17 af 420 labels**. Alle havde præcis 1 indbrud, og alle ligger i de sparse sæsoner **2018-2022**.
+- Hotspots står for **22,8 % af indbruddene**, både med og uden reglen.
+
+**Fravalgt:** Percentil-reglen (passer ikke til, at kommunen vælger et fast antal). Uden reglen om 2 indbrud (støj i de mest sparse sæsoner).
+
+**Hjælpespørgsmål:** Hvorfor top 41 og ikke en threshold på 0,5? Hvorfor er ét indbrud ikke nok?
+
+**Vores begrundelse (egne ord):**
+> _..._
+
+---
+
+## B04: Hvilke features, og hvorfor relative værdier?
+**Rapportafsnit:** Data (feature engineering)
+**Beslutning:**
+- **Features:** `lag1_rate`, `lag1_count`, `lag3_mean_count`, `lag3_mean_rate`, `apr_aug_count`, `wijk_lag1_rate` som **percentiler inden for sæsonen**, plus `lag1_hotspot` (0/1).
+- `stadsdeel` er ikke feature, men gemmes til error analysis og fairness.
+- `lag3` beregnes over de sæsoner, der findes.
+- **Baseline:** sidste sæsons top 41 efter rate (altid 41). Gain-kurven rangerer efter `lag1_rate`.
+
+**Fakta, I kan bruge** (kun træning 2013-2020):
+- Alle features bruger kun data til og med **31. august** (tjekket to gange).
+- Indbrud faldt 74 %. Rangeres rå tal samlet, kommer **92 af de øverste 10 % fra 2013, men kun 12 fra 2020**.
+- Styrke for én feature alene (AP, tilfældig ≈ 0,10): `lag1_rate` 0,33, `wijk_lag1_rate` 0,27, `lag1_hotspot` 0,21, `lag1_count` 0,20, `stadsdeel` 0,17.
+- `lag1_rate` deler boligtal med target. Det er en lille fejl jf. robusthedstesten i B01.
+- Modeltabel: 5.382 rækker (414 kvarterer × 13 sæsoner).
+
+**Fravalgt:** Rå antal og rater (påvirkes af faldet over tid). Stadsdeel som feature (svag og grov).
+
+**Hjælpespørgsmål:** Hvorfor percentiler, når indbrud faldt 74 %? Var alle features kendt 1. oktober? Kan fælles boligtal i feature og target gøre modellen for god?
+
+**Vores begrundelse (egne ord):**
+> _..._
+
+---
+
+## B05: Hvilke modeller?
+**Rapportafsnit:** Modelling
+**Beslutning:** Logistisk regression, beslutningstræ, random forest og `HistGradientBoostingClassifier`.
+
+**Fakta, I kan bruge:**
+- De fire dækker kursets familier: parametrisk (L4), ét træ (L3), bagging (L3) og boosting (L3).
+- Data: 3.312 træningsrækker, 7 features, ca. 10 % hotspots. Alle modeller skal give en sandsynlighed, fordi kommunen vælger top 41.
+- Træmodeller slår typisk neurale net på tabeldata (Grinsztajn et al., 2022).
+
+**Fravalgt:**
+- **XGBoost/LightGBM:** samme idé som `HistGradientBoosting`, skal installeres og giver mere tuning.
+- **KNN:** grove sandsynligheder og mange ties i top-k.
+- **Neurale net:** for få data, svære at forklare.
+
+**Hjælpespørgsmål:** Hvorfor ikke KNN eller et neuralt net? Er random forest bedre, bare fordi den fanger ikke-lineære sammenhænge? (Coen: det argument holder ikke alene.) Hvorfor klassifikation og ikke regression?
+
+**Vores begrundelse (egne ord):**
+> _..._
+
+---
+
+## B06/B07: Krydsvalidering, metrik, hyperparametre og KWB-ablation
+**Rapportafsnit:** Modelling
+**Beslutning:**
+- **Opdeling:** `TimeSeriesSplit` med 5 folds inde i træningssæsonerne. Hver fold er præcis én sæson (2016-2020). Modelvalg sker **én gang** på valideringssæsonerne 2021-2022.
+- **Metrik i GridSearch:** `average_precision` (PR-AUC).
+- **Ties i modellernes top-k:** sidste sæsons indbrud, derefter flest boliger. B03's regel ville være leakage, fordi sæsonens egne indbrud ikke kendes 1. oktober.
+- **Tuning:** `GridSearchCV` med et gitter for hver model (42, 120, 54 og 144 kombinationer). `class_weight` tunes for alle. Logistisk regression får skalering inde i en `Pipeline`.
+- **KWB-ablation:** kun **andel enfamilieboliger** og **adressetæthed** (KWB 2023).
+
+**Fakta, I kan bruge:**
+- Almindelig K-fold ville blande fremtid og fortid (Luis, L6).
+- Baseline-AP på validering: 0,17-0,22. En tilfældig rangering giver ca. 0,09.
+- `HistGradientBoosting` har `early_stopping=False`, fordi den ellers selv tager et tilfældigt, ikke-tidsbaseret udsnit.
+- De to KWB-kendetegn handler om **bygningerne**, ikke beboerne, og ændrer sig næsten ikke (Spearman 0,999 fra 2023 til 2025).
+
+**Fravalgt:**
+- `PredefinedSplit` alene (samme sæsoner til tuning og modelvalg).
+- ROC-AUC (påvirkes af de mange lette negative).
+- Egen precision@41-metrik (for grov).
+- `RandomizedSearchCV`.
+- Ejerboliger (kan påvirke anmeldelse via forsikring og hænger sammen med indkomst, jf. Zanger-Tishler).
+- Bygget før 2000 (CBS har ændret definitionen).
+
+**Hjælpespørgsmål:** Hvordan krydsvaliderede vi uden at bruge fremtiden? Hvorfor passer AP til kommunens beslutning? Har vi tunet alle modeller lige grundigt, selvom de har forskelligt antal kombinationer? Hvorfor er KWB 2023-kendetegn acceptable for 2013?
+
+**Vores begrundelse (egne ord):**
+> _..._
+
+---
+
+## B08 (del 2): Kommer KWB-kendetegn med i modellen?
+**Rapportafsnit:** Modelling / Results
+**Beslutning:** **Runde 1, uden KWB-features.** Modellerne bruger kun de 7 features fra B04. Del 1 (metrikker) og del 3 (endelig model) er ikke besluttet endnu.
+
+**Fakta, I kan bruge** (træningsfolds 2016-2020 og validering 2021-2022):
+- **Cross-validation** pegede på, at KWB hjalp lidt: AP +0,012 (logistisk regression), +0,014 (random forest), +0,015 (gradient boosting), +0,001 (træ).
+- **Validering** pegede den anden vej: alle 4 modeller fik lavere AP med KWB, fx random forest 0,280 → 0,257 og træet 0,263 → 0,204.
+- Valideringssæsonerne var på forhånd reserveret til netop modelvalget (B06).
+- Uden KWB undgår vi, at kendetegn fra 2023 bruges for sæsoner fra 2013 (B01).
+
+**Fravalgt:** Runde 2 med andel enfamilieboliger og adressetæthed (KWB 2023).
+
+**Hjælpespørgsmål:** CV og validering var uenige. Hvad stoler vi på, og hvorfor? Hvad siger det om, hvor stabile forskellene er med kun 2 valideringssæsoner? Hvad betyder fravalget for den begrænsning, vi beskrev i B01?
+
+**Vores begrundelse (egne ord):**
+> _..._

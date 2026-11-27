@@ -268,6 +268,8 @@ Forklaringerne skal være **lige grundige hele vejen igennem** (ikke tynde mod s
 ### 9.3 Beslutninger
 `docs/beslutninger/BXX_*.md` (notater) og `docs/BESLUTNINGSLOG.md` (samlet liste). Rapportens begrundelser bygger på dem.
 
+**`docs/BEGRUNDELSER.md`** samler alle beslutninger ét sted til gruppens begrundelser. Når en beslutning er truffet, tilføjer du et afsnit med samme opbygning som de eksisterende (beslutning, fakta, fravalgt, hjælpespørgsmål) og opdaterer status-tabellen øverst. Feltet "Vores begrundelse (egne ord)" skriver du **aldrig** i. Det udfylder kun gruppen.
+
 ### 9.4 Sprog og tone over for gruppen
 - Forklar på dansk, meget enkelt og konkret.
 - **Brug aldrig tankestreger (em dash) i tekst til Habib.**
