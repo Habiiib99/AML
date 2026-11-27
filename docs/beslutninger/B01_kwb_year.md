@@ -45,6 +45,39 @@ KWB bruges til to forskellige ting, og de kan godt besluttes hver for sig:
 
 **Teknisk vurdering:** B er den mest korrekte, men den er dyr og selv usikker: der findes ingen færdig kodenøgle i KWB, og 2013-2015 har kun 97 enheder, så mapningen ville selv lave målefejl. Teknisk er C det mest praktiske: et fast boligtal fra KWB 2023 (det tidligste år med de nye koder, og derfor tættest på træningssæsonerne) til target, og ingen KWB-features før ablationen i iteration 4 viser, om de hjælper. Målefejlen i nybyggeri skal så nævnes som begrænsning. **Valget er gruppens.**
 
-**Gruppens beslutning:** _(udfyldes af gruppen)_
+**Gruppens beslutning:** Mulighed C. Vi bruger antal boliger fra KWB 2023 (`85618NED`) som fast nævner for alle sæsoner. KWB-kendetegn som features venter til ablationen i iteration 4. Mulighed B fravælges.
 
-**Begrundelse med egne ord:** _(udfyldes af gruppen)_
+**Begrundelse med egne ord:**
+- Hvorfor ikke B: _[skriv selv]_
+- Hvorfor 2023 og ikke 2024/2025: _[skriv selv]_
+- Hvad betyder det som begrænsning: _[skriv selv]_
+
+---
+
+## Efter beslutningen (implementeret i notebook 01, trin 5)
+
+**KWB 2023 hentet og gemt:** `data/raw/85618NED_kwb2023_amsterdam.csv`. 517 af 517 politikoder findes, ingen ekstra koder, ingen manglende boligtal. 30 kvarterer har 0 boliger.
+
+**Robusthedstest: KWB 2023 mod KWB 2025 som nævner** (kun træningssæsoner 2013-2020)
+- 486 kvarterer indgår. Kvarterer med 0 boliger i KWB 2023 eller KWB 2025 er udeladt i begge versioner.
+- Hotspot = top 10 % af indbrud pr. 1.000 boliger i sæsonen. Tie-reglen er B03 og ikke besluttet, så testen er lavet med to midlertidige versioner (ties med: `>=` 90-percentilen, ties uden: `>` 90-percentilen). De to versioner gav præcis samme resultat.
+
+| Sæson | 2013 | 2014 | 2015 | 2016 | 2017 | 2018 | 2019 | 2020 | I alt |
+|---|---|---|---|---|---|---|---|---|---|
+| Hotspots (begge nævnere) | 49 | 49 | 49 | 49 | 49 | 49 | 49 | 49 | 392 |
+| Labels der skifter | 4 | 2 | 2 | 0 | 2 | 4 | 6 | 2 | 22 |
+
+  22 af 3.888 kvarter-sæson-labels skifter (0,6 %). Da antallet af hotspots er det samme, svarer hvert skift til et kvarter, der kommer ind, og et andet, der falder ud: 11 af 392 hotspots (2,8 %) er forskellige.
+
+**Begrænsning: kvarterer med andre grænser i KWB 2023.** `BU0363SA01`, `BU0363SA02`, `BU0363TK02` og `BU0363TK03` har andre grænser i KWB 2023 end i politiets data (2025-grænser). CBS' indikator er 3 ("afbakening veranderd") i KWB 2024. Boligtal:
+
+| Kvarter | KWB 2023 | KWB 2024 | KWB 2025 |
+|---|---|---|---|
+| BU0363SA01 | 46 | 43 | 44 |
+| BU0363SA02 | 656 | 656 | 656 |
+| BU0363TK02 | 2 | 7 | 7 |
+| BU0363TK03 | 4 | 5 | 5 |
+
+**Note til B04 (features):** lag-features, der beregnes som rate (fx sidste sæsons indbrud pr. 1.000 boliger), bruger det samme faste boligtal fra KWB 2023. Målefejlen i nævneren går så både i target og i features. Overvej antal indbrud i stedet for rate som lag-feature.
+
+**Note til rapporten:** ved rigtig brug den 1. oktober bruger kommunen det nyeste udgivne KWB (i dag KWB 2025) eller sit eget boligregister (BAG) som nævner. Det faste KWB 2023 er et valg til at bygge og evaluere modellen bagud i tid, ikke til drift.
