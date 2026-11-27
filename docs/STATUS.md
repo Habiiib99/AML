@@ -23,7 +23,7 @@
 ## 2. Næste skridt
 
 1. Gruppen beslutter target-spørgsmålet (afsnit 3) med Cowork-Claude, med de nye boligtal. Derefter B08 del 1 og 3.
-2. Iteration 4 afsluttes: forklaret notebook `expl/03_iteration_explained.ipynb` og log-udkast (laves, når B08 er besluttet).
+2. Iteration 4 afsluttes: forklaret notebook `expl/03_iteration_explained.ipynb` er lavet (kørt uden fejl, samme resultater som notebook 03). Den slutter ved stoppet før B08 del 1 og 3 og skal udvides, når B08 er besluttet. Log-udkast for iteration 4 mangler.
 3. Iteration 5: `04_evaluation_fairness.ipynb` (B09-B11, error analysis, fairness, den ene testkørsel efter gruppens godkendelse).
 4. Iteration 6: `AML_group14_final.ipynb`.
 5. Rapporten skrives parallelt.
