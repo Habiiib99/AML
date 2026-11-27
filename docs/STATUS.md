@@ -3,25 +3,26 @@
 > Læs denne fil **først** i hver ny session, sammen med `CLAUDE.md`. Den, der slutter en session, opdaterer den, committer og pusher.
 > Slet den før aflevering (ligesom `CLAUDE.md`).
 
-**Sidst opdateret:** 27.11.2026, af Claude Code (B09 og B10 bygget på validering, B11-notat klar).
+**Sidst opdateret:** 27.11.2026, af Claude Code (fairness og afbødning bygget på validering, testplan B12 klar).
 
 ---
 
 ## 1. Lige nu
 
-- **Branch:** `claude/iteration-5-evaluation` (pushet, ikke merget). Den bygger på `claude/iteration-4-models` → `claude/iteration-3-dataset` → `claude/iteration-2-kwb`. Pull requests for iteration 2-4 er måske ikke merget endnu.
-- **B09 og B10 er besluttet og bygget** i `notebooks/04_evaluation_fairness.ipynb` (kun validering 2021-2022):
-  - **Expected value (B09):** ved 10 % af boligerne fanger modellen 23,1 flere indbrud end rate-reglen og 50,8 flere end antal-reglen pr. sæson. Det svarer til ca. 3.500-32.000 euro (rate) og 7.600-70.000 euro (antal) pr. sæson, afhængigt af effekt (10 % / 26 %) og pris (1.500 / 5.300 euro). Break-even: 0,51-4,70 euro pr. husstand.
-  - **Error analysis (B10):** modellen finder 67 % af hotspots i små kvarterer (100-499 boliger), men kun 19 % i store (1000+). Nye hotspots: modellen 39 %, rate-reglen 14 %. Gentagne: modellen 88 %, rate-reglen 100 %.
-- **Venter på gruppen: B11** (fairness, `docs/beslutninger/B11_fairness.md`). Største skævhed: herkomst. Modellen finder 58 % af hotspots i kvarterer med lav andel med herkomst uden for Europa og 31 % i kvarterer med høj andel. Mønsteret i base rates er vendt mellem træning og validering (drift).
-- **Ingen testresultater.**
+- **Branch:** `claude/iteration-5-evaluation` (pushet, ikke merget). Den bygger på `claude/iteration-4-models` → `claude/iteration-3-dataset` → `claude/iteration-2-kwb`.
+- **B09, B10 og B11 er besluttet og bygget** i `notebooks/04_evaluation_fairness.ipynb`, kun på validering 2021-2022:
+  - **B09 (expected value):** ved 10 % af boligerne fanger modellen 23,1 flere indbrud end rate-reglen og 50,8 flere end antal-reglen pr. sæson.
+  - **B10 (error analysis):** modellen finder 67 % af hotspots i små kvarterer (100-499 boliger) og 19 % i store (1000+). Nye hotspots: modellen 39 %, rate-reglen 14 %.
+  - **B11 (fairness):** herkomst. Før afbødning: 5 af 16 hotspots fundet i kvarterer med høj andel uden for Europa mod 22 af 38 med lav andel (forskel 0,27). Kvoter 20/15/65 % af boligbudgettet giver forskel 0,07, men koster 28,5 indbrud pr. sæson (18,2 % → 15,0 %, på niveau med rate-reglen 15,3 %) og **skaber en ny skævhed på indkomst** (høj indkomst: 13 af 27 → 5 af 27). Kvoterne er gemt i `data/processed/fairness_quotas_origin.csv`.
+- **Venter på gruppen: B12, testplanen** (`docs/beslutninger/B12_testplan.md`), inkl. punkt a-d i afsnit 8. **Intet er kørt på test.**
 
 ## 2. Næste skridt
 
-1. Gruppen beslutter B11 med Cowork-Claude.
-2. Iteration 5 fortsætter: fairness-måling og afbødning efter B11 (fittet på validering, aldrig på test), feature importance, og derefter **den ene testkørsel** efter gruppens godkendelse (logistisk regression R1 og de to regler, resultater pr. sæson og pr. B10-gruppe).
-3. Iteration 6: `AML_group14_final.ipynb`.
-4. Rapporten skrives parallelt.
+1. Gruppen godkender testplanen (B12) og svarer på punkt a-d.
+2. Den ene testkørsel (nyt trin 9 i notebook 04), committes med det samme.
+3. Iteration 5 afsluttes: `expl/04_iteration_explained.ipynb` og log-udkast.
+4. Iteration 6: `AML_group14_final.ipynb`.
+5. Rapporten skrives parallelt.
 
 ## 3. Besluttet: target, use case og model (B08, 27.11)
 
@@ -43,8 +44,8 @@ Indbrud pr. 1.000 dækkede boliger (top 41): logistisk regression 4,22, rate-reg
 
 ## 4. Gruppens udestående
 
-- **B11** skal besluttes.
-- **Begrundelser med egne ord** mangler for B01-B10 i `docs/BEGRUNDELSER.md` (og i notaterne).
+- **B12 (testplan)** skal godkendes.
+- **Begrundelser med egne ord** mangler for B01-B11 i `docs/BEGRUNDELSER.md` (og i notaterne).
 - **Findings med egne ord** mangler i notebooks og forklarede notebooks (pladsholdere).
 - Projektloggen (`docs/PROJEKTLOG.md`) er udkast: iteration 2, 3, 4 og oprydningen skal godkendes.
 - Pull requests for iteration 2, 3 og 4 skal merges.
