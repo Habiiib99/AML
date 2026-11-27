@@ -261,3 +261,35 @@ Forklaret version: `expl/04_iteration_explained.ipynb` (ikke kørt, outputs kopi
 - Gruppen fortolker testresultaterne og skriver findings og begrundelser (B01-B12) med egne ord.
 - Iteration 6: `notebooks/AML_group14_final.ipynb` (én notebook, kun det rapporten bruger).
 - Pull requests for iteration 2-5 skal merges.
+
+---
+
+## Iteration 6: Samlet notebook og overblik (`notebooks/AML_group14_final.ipynb`) _(udkast, ikke godkendt)_
+
+Branch: `claude/iteration-6-final` (lavet ud fra `claude/iteration-5-evaluation`, fordi iteration 2-5 ikke var merget til `main` endnu).
+
+### Hvad gjorde vi?
+1. Byggede `notebooks/AML_group14_final.ipynb` som én samlet notebook (89 celler) med koden fra notebook 01-04. Den kører fra top til bund på ca. 2 minutter.
+2. Data indlæses fra de gemte kopier med links til CBS-tabellerne 47022NED og 85618NED. Modeltabellen bygges fra rådata og tjekkes mod `data/processed/model_table.csv` (identisk).
+3. Sammenlignede alle testtal med den ene testkørsel (`fd18727`), celle for celle.
+4. Lavede `expl/05_overblik.ipynb`: den røde tråd, beslutningerne på én side, begrænsninger og alle eksamensspørgsmål samlet. Ingen kode og ingen fortolkning af test.
+
+### Hvad fik vi ud af det? (fakta)
+| Tjek | Resultat |
+|---|---|
+| Modeltabel bygget fra rådata | Identisk med den gemte (5.382 rækker) |
+| Validerings-AP for den endelige model | Identisk (0,273) |
+| Kvoterne fittet på validering | Identiske (20 / 15 / 65 %) |
+| 18 af 19 testtabeller (gain, metrikker pr. sæson, expected value, break-even, confusion matrix, error analysis, fairness, før/efter) | Identiske med `fd18727` |
+| Feature importance-tabellen | Forskel på højst 0,0001 (4. decimal) i koefficienter og ét importance-tal |
+
+### Problemer vi løste
+| Problem | Årsag | Løsning |
+|---|---|---|
+| Lille forskel i 4. decimal i koefficienterne | `LogisticRegression(solver="saga")` blander rækkerne tilfældigt, og `random_state` var ikke sat (heller ikke i `fd18727`) | Ikke ændret, fordi modellen er låst (B08, B12). Alle tal, der bygger på modellens rangering, er identiske. Skal nævnes som en lille begrænsning i reproducerbarheden |
+| `time` manglede i den første version af den samlede notebook | Glemt import | Tilføjet før den endelige kørsel |
+
+### Næste skridt
+- Gruppen beslutter, om den samlede notebook også skal have ablationen (runde 2 med KWB) og de øvrige faktaceller, som rapporten måske henviser til (se listen over udeladt indhold).
+- Rapporten skrives. Findings og begrundelser med egne ord.
+- Pull requests for iteration 2-6 skal merges.
