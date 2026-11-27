@@ -270,7 +270,7 @@ Branch: `claude/iteration-6-final` (lavet ud fra `claude/iteration-5-evaluation`
 
 ### Hvad gjorde vi?
 1. Byggede `notebooks/AML_group14_final.ipynb` som én samlet notebook (93 celler) med koden fra notebook 01-04. Den kører fra top til bund på ca. 5 minutter.
-5. Tilføjede efter gruppens ønske ablationen (runde 2 med de 2 KWB-features) i del B. Tallene er de samme som i notebook 03.
+   - Tilføjede efter gruppens ønske ablationen (runde 2 med de 2 KWB-features) i del B. Tallene er de samme som i notebook 03.
 2. Data indlæses fra de gemte kopier med links til CBS-tabellerne 47022NED og 85618NED. Modeltabellen bygges fra rådata og tjekkes mod `data/processed/model_table.csv` (identisk).
 3. Sammenlignede alle testtal med den ene testkørsel (`fd18727`), celle for celle.
 4. Lavede `expl/05_overblik.ipynb`: den røde tråd, beslutningerne på én side, begrænsninger og alle eksamensspørgsmål samlet. Ingen kode og ingen fortolkning af test.
