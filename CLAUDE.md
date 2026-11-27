@@ -278,6 +278,12 @@ Forklaringerne skal være **lige grundige hele vejen igennem** (ikke tynde mod s
 
 ---
 
+## 9b. Start og slut på en session (overlevering)
+
+- **Start:** læs `CLAUDE.md` og `docs/STATUS.md`. Tjek med `git status` og `git log`, at du er på den branch, STATUS nævner.
+- **Slut** (eller når brugerens tokens er ved at løbe ud): commit alt på den aktuelle branch (også halvfærdigt, med "WIP" i beskeden), opdater afsnit 1-4 i `docs/STATUS.md` (hvad er lavet, hvad mangler, hvilken beslutning venter), og push. Gruppen skifter mellem computere og konti, så det, der ikke er pushet, findes ikke for den anden.
+- Hold `docs/STATUS.md` kort og aktuel. Afsnit 3 (åben diskussion) skrives fra beslutningsnotater og fra det, gruppen fortæller fra Cowork-chatten.
+
 ## 10. Git-arbejdsgang
 
 - Arbejd på en **branch pr. iteration**: `claude/iteration-3-dataset`, `claude/iteration-4-models` osv. **Commit aldrig direkte til `main`.**
@@ -316,4 +322,4 @@ Stien står i `CLAUDE.local.md`. Inde i kursusmappen:
 - [ ] Datalink peger på CBS' tabeller (47022NED, KWB-tabellen)
 - [ ] AI-erklæring i rapporten
 - [ ] Spørgsmål til Coen er sendt senest 8. december
-- [ ] **`CLAUDE.md` og `CLAUDE.local.md` er slettet, og sletningen er committed**
+- [ ] **`CLAUDE.md`, `CLAUDE.local.md` og `docs/STATUS.md` er slettet, og sletningen er committed**
