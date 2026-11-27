@@ -193,11 +193,12 @@ Med 5 folds (del 1, mulighed B) og gitter A: 42 x 5 = 210, 120 x 5 = 600, 54 x 5
 - **Del 5:** Enfamilieboliger, ejerboliger og adressetæthed. Bygget før 2000 er svagest, fordi CBS har ændret definitionen.
 - **Valget er gruppens.**
 
-**Gruppens beslutning:** _(udfyldes af gruppen)_
-- Del 1 (opdeling): _..._
-- Del 2 (metrik): _..._
-- Del 3 (ties i top-k): _..._
-- Del 4 (hyperparametre, Grid eller Randomized): _..._
-- Del 5 (KWB-kendetegn til ablationen): _..._
+**Gruppens beslutning:**
+- **Del 1 (opdeling):** B. `TimeSeriesSplit(n_splits=5, test_size=414)` på 2013-2020. Modelvalg én gang på 2021-2022.
+- **Del 2 (metrik):** A. `average_precision`.
+- **Del 3 (ties i top-k):** A. Ties i modellernes top-k brydes med `lag1_count` (rå), derefter flest boliger. B03's regel bruges kun til target.
+- **Del 4 (hyperparametre):** A. `GridSearchCV` med gitrene fra notatet.
+- **Del 5 (KWB til ablationen):** Kun `PercentageEengezinswoning_37` og `Omgevingsadressendichtheid_126` fra KWB 2023. Ejerboliger og bygget før 2000 udelades.
+  - Ejerboliger fravælges, fordi der er risiko for, at andelen påvirker, hvor ofte indbrud anmeldes (Zanger-Tishler), og fordi den hænger sammen med indkomst.
 
 **Begrundelse med egne ord:** _(udfyldes af gruppen)_
