@@ -23,7 +23,7 @@ Detaljerne står i de enkelte notater i `docs/beslutninger/`. Claude Code tilfø
 | B04 | Features og relative værdier | Besluttet | ☐ |
 | B05 | Hvilke modeller | Besluttet | ☐ |
 | B06/B07 | Krydsvalidering, metrik, hyperparametre, KWB-ablation | Besluttet 27.11 | ☐ |
-| B08 | Metrikker, KWB eller ej, endelig model | Del 2 besluttet 27.11. Del 1 og 3 afventer | ☐ |
+| B08 | Target-spørgsmål (ressource i boliger), metrikker, KWB eller ej, endelig model | Besluttet 27.11 | ☐ |
 
 ---
 
@@ -181,6 +181,77 @@ Detaljerne står i de enkelte notater i `docs/beslutninger/`. Claude Code tilfø
 **Fravalgt:** Runde 2 med andel enfamilieboliger og adressetæthed (KWB 2023).
 
 **Hjælpespørgsmål:** CV og validering var uenige. Hvad stoler vi på, og hvorfor? Hvad siger det om, hvor stabile forskellene er med kun 2 valideringssæsoner? Hvad betyder fravalget for den begrænsning, vi beskrev i B01?
+
+**Vores begrundelse (egne ord):**
+> _..._
+
+---
+
+## B08 (target-spørgsmålet): Hvad er kommunens ressource?
+**Rapportafsnit:** Introduction / Data / Results
+**Beslutning:** **Vej 1.** Target (rate pr. 1.000 boliger, top 41, B03) beholdes. Kommunens ressource måles i **boliger**, ikke kvarterer, fordi forebyggelsen (låsetjek, breve, rådgivning) koster pr. husstand. Modellen er nyttig, når de udvalgte kvarterer fanger **flere indbrud pr. dækket bolig** end de simple regler (sidste sæsons rate og sidste sæsons antal), når **samme andel af boligerne** dækkes.
+
+**Fakta, I kan bruge** (validering 2021-2022, de 414 kvarterer har 473.497 boliger):
+- Målt i **kvarterer** (41 stk.) fanger antal-reglen flest indbrud (19,9 %), modellerne kun 8,8-10,4 %. Men antal-reglen dækker 15,9 % af boligerne, modellerne 3,8-5,0 %.
+- **Indbrud pr. 1.000 dækkede boliger:** modellerne 3,88-4,25, rate-reglen 3,11, antal-reglen 2,32. Hele området: ca. 1,9.
+- **Ved samme andel af boligerne** fanger alle 4 modeller flere indbrud end begge regler, fx ved 10 % af boligerne: modellerne 17,1-18,4 %, rate-reglen 15,8 %, antal-reglen 12,6 %.
+- Testdata er ikke rørt. Beslutningen er taget, fordi use casen (pris pr. husstand) passer til boliger, ikke fordi tallene skulle se bedre ud.
+
+**Fravalgt:**
+- **Vej 2, skift target til antal:** ville vælge de største kvarterer og passer ikke til en pris pr. husstand.
+- **Vej 3, beholde alt og kun nævne det som begrænsning:** use case og evaluering ville ikke hænge sammen (L10).
+
+**Hjælpespørgsmål:** Hvorfor er en bolig den rigtige enhed for kommunens ressource? Hvad hvis en del af forebyggelsen (fx belysning) koster pr. kvarter? Hvordan forklarer vi, at antal-reglen fanger flere indbrud i alt? Hvordan sikrede vi, at vi ikke ændrede målet for at få bedre resultater?
+
+**Vores begrundelse (egne ord):**
+> _..._
+
+---
+
+## B08 (del 1): Hvilke metrikker?
+**Rapportafsnit:** Results
+**Beslutning:**
+- **Hovedmål:** gain-kurven med andel af **boliger** på x-aksen, rapporteret ved **10 %** af boligerne (plus 5 % og 20 %), samt **indbrud fanget pr. 1.000 dækkede boliger**.
+- **Støttemål:** AP (PR-AUC), precision@41 og andel af hotspots fanget.
+
+**Fakta, I kan bruge** (validering 2021-2022):
+- Gain-kurven er Coens egen anbefaling til ledere (L9: "capture X % within Y %").
+- Indbrud fanget ved 10 % af boligerne: logistisk regression 18,3 %, random forest 18,3 %, træ 18,4 %, gradient boosting 17,1 %, rate-reglen 15,8 %, antal-reglen 12,6 %.
+- AP var metrikken i GridSearch (B06), så den bliver som støttemål.
+- Med en fast top 41 hænger FP og FN sammen: hvert forkert valgt kvarter tager pladsen fra et hotspot. Derfor er valget mellem precision og recall mindre vigtigt end valget af enhed (boliger).
+- 1 hotspot mere eller mindre ændrer precision@41 med 0,024 pr. sæson. Den er grov.
+
+**Fravalgt:** Accuracy (ubalance, ca. 10 % hotspots). Precision@41 og AP som hovedmål (måler kvarterer, ikke boliger). Andel af indbrud i de 41 kvarterer uden hensyn til boliger (belønner store kvarterer).
+
+**Hjælpespørgsmål:** Hvorfor 10 % af boligerne? Hvilken fejl er dyrest for kommunen, FN eller FP, og hvordan afspejler metrikken det? Hvorfor er accuracy ubrugelig her?
+
+**Vores begrundelse (egne ord):**
+> _..._
+
+---
+
+## B08 (del 3): Hvilken model er den endelige?
+**Rapportafsnit:** Modelling / Results
+**Beslutning:** **Logistisk regression R1** (uden KWB). Random forest R1 er nummer to. Beslutningstræet fravælges. Valget er **låst før test**. Test køres kun på logistisk regression og de to baselines (sidste sæsons rate og sidste sæsons antal).
+
+**Fakta, I kan bruge** (validering 2021-2022, R1):
+
+| Model | Indbrud ved 10 % af boligerne | Indbrud pr. 1.000 dækkede boliger | AP | precision@41 | AP træning / CV |
+|---|---|---|---|---|---|
+| Logistisk regression | 18,3 % | 4,22 | 0,273 | 0,293 | 0,403 / 0,347 |
+| Random forest | 18,3 % | 4,12 | 0,280 | 0,329 | 0,667 / 0,366 |
+| Beslutningstræ | 18,4 % | 4,25 | 0,263 | 0,341 | 0,512 / 0,325 |
+| Gradient boosting | 17,1 % | 3,88 | 0,281 | 0,293 | 0,525 / 0,366 |
+
+- På hovedmålet er de fire modeller næsten lige gode (17,1-18,4 %).
+- Logistisk regression er den simpleste og har den mindste forskel mellem træning og CV (0,403 mod 0,347). Random forest har den største (0,667 mod 0,366).
+- Bedste parametre for logistisk regression: `C=100`, `l1_ratio=1` (L1), `class_weight=None`.
+- Beslutningstræet har kun 34-36 forskellige sandsynligheder pr. sæson, og 6 kvarterer deler sandsynligheden for nr. 41, så tie-reglen afgør en del af udvælgelsen.
+- Kun én model testes, så testresultatet ikke kan bruges til at vælge model bagefter (L6).
+
+**Fravalgt:** Random forest (nummer to, mere kompleks og mere overfitting), gradient boosting (lavest på hovedmålet), beslutningstræ (mange ens sandsynligheder).
+
+**Hjælpespørgsmål:** Hvorfor den simpleste model, når de er lige gode (KISS, L10)? Hvorfor kun teste én model? Hvordan læser man koefficienterne, og hvorfor er de ikke årsager (L9)? Hvorfor er `C=100` næsten ingen regularisering, og hvad betyder L1?
 
 **Vores begrundelse (egne ord):**
 > _..._

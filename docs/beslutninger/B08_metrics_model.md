@@ -151,8 +151,15 @@ Kvartererne sorteres efter score (samme tie-regel), og boligerne lægges sammen.
 - **Valget er gruppens.**
 
 **Gruppens beslutning:** _(udfyldes af gruppen)_
-- Del 1 (metrikker): _(afventer)_
-- **Del 2 (KWB): R1, uden KWB-features.** (besluttet 27.11)
-- Del 3 (model): _(afventer)_
+- **Target-spørgsmålet: vej 1.** Target (rate, top 41, B03) beholdes. Use casens ressource måles i **boliger**, ikke kvarterer, fordi forebyggelsen (låsetjek, breve, rådgivning) koster pr. husstand. "Nyttig når" er ændret til: de udvalgte kvarterer fanger flere indbrud pr. dækket bolig end de simple regler (sidste sæsons rate og sidste sæsons antal), når samme andel af boligerne dækkes.
+- **Del 1 (metrikker):**
+  - **Hovedmål:** gain-kurven med andel af **boliger** på x-aksen, rapporteret ved **10 %** af boligerne (plus 5 % og 20 %), samt **indbrud fanget pr. 1.000 dækkede boliger**.
+  - **Støttemål:** AP, precision@41 og andel af hotspots fanget.
+- **Del 2 (KWB): R1, uden KWB-features.**
+- **Del 3 (model):** **Logistisk regression R1** er den endelige model. Random forest R1 er nummer to. Beslutningstræet fravælges pga. de mange ens sandsynligheder.
+  - Valget er **låst nu, før test**.
+  - Test køres kun på logistisk regression R1 og de to baselines (sidste sæsons rate og sidste sæsons antal).
+
+(Alle dele besluttet 27.11.2026.)
 
 **Begrundelse med egne ord:** _(udfyldes af gruppen)_

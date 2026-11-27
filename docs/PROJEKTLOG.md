@@ -143,3 +143,60 @@ Forklaret version: `expl/02_iteration_explained.ipynb`. Beslutninger: B03 og B04
 ### Hvad fik vi ud af det?
 - Modeltabellen er identisk med før (5.382 rækker, alle værdier ens).
 - Alle resultater i notebook 03 er uændrede.
+
+---
+
+## Iteration 4: Modeller (`notebooks/03_models.ipynb`) _(udkast, ikke godkendt)_
+
+Forklaret version: `expl/03_iteration_explained.ipynb`. Beslutninger: B05, B06/B07 og B08 (`docs/beslutninger/`).
+
+### Hvad gjorde vi?
+1. **B05:** valgte 4 modeller: logistisk regression, beslutningstræ, random forest og `HistGradientBoostingClassifier`. KNN, neurale net og XGBoost/LightGBM blev fravalgt.
+2. **B06/B07:** valgte tidsbaseret cross-validation (`TimeSeriesSplit`, 5 folds, én sæson pr. fold, 2016-2020), `average_precision` som metrik, et gitter pr. model og en tie-regel for top 41 med sidste sæsons indbrud (ikke sæsonens egne, som ville være leakage).
+3. Fjernede testsæsonerne i første trin af notebooken, så de ikke kan bruges ved en fejl.
+4. Tunede alle 4 modeller med `GridSearchCV` i to runder: uden KWB (7 features) og med 2 KWB-kendetegn (andel enfamilieboliger og adressetæthed).
+5. Sammenlignede de tunede modeller én gang på valideringssæsonerne 2021-2022 med baseline (sidste sæsons top 41 på rate).
+6. Undersøgte, hvor stor en andel af **indbruddene** de 41 udvalgte står for, med referencepunkter (antal-regel, perfekt rate-model, øvre grænse).
+7. Beregnede antal dækkede boliger, indbrud pr. 1.000 dækkede boliger og gain-kurver med andel af **boliger** på x-aksen.
+8. **B08:** target beholdes, ressourcen måles i boliger, hovedmål = bolig-gain-kurven ved 10 % og indbrud pr. 1.000 dækkede boliger, R1 uden KWB, endelig model = logistisk regression R1. Låst før test.
+9. Oprydning "Amsterdam fra start" (se eget afsnit ovenfor) og genkørsel af notebooks 00-03 med uændrede resultater.
+
+### Hvorfor?
+- Coen kræver mange modeller, tunet lige grundigt og begrundet (L10).
+- Tidsdata må ikke krydsvalideres med almindelig K-fold (L6).
+- Ablationen skulle afgøre, om KWB-kendetegn er værd at bruge, når de er fra 2023 og dermed fremtid for de tidlige sæsoner (B01).
+- Use case, target og evaluering skal hænge sammen (L10). Det viste sig først, da vi målte andel af indbrud og boliger.
+
+### Hvad fik vi ud af det? (fakta, kun træningsfolds og validering)
+| | |
+|---|---|
+| CV AP (R1) | Logistisk regression 0,347, træ 0,325, random forest 0,366, gradient boosting 0,366 |
+| Validering AP (R1) | Baseline 0,196, logistisk regression 0,273, træ 0,263, random forest 0,280, gradient boosting 0,281 |
+| Ablation | KWB hævede CV AP med op til 0,015, men sænkede validerings-AP for alle 4 modeller. Fravalgt |
+| Overfitting (AP træning mod CV) | Logistisk regression 0,403 mod 0,347. Random forest 0,667 mod 0,366 |
+| Ties | Beslutningstræet har kun 30-36 forskellige sandsynligheder pr. sæson |
+| Andel af indbrud i de 41 | Modellerne 8,8-10,4 %, rate-baseline 9,0 %, antal-regel 19,9 %, perfekt rate-model 20,0 % |
+| Indbrud pr. 1.000 dækkede boliger | Modellerne 3,88-4,25, rate-baseline 3,11, antal-regel 2,32 (hele området ca. 1,9) |
+| Indbrud fanget ved 10 % af boligerne | Modellerne 17,1-18,4 %, rate-baseline 15,8 %, antal-regel 12,6 % |
+| Endelig model | Logistisk regression R1: `C=100`, `l1_ratio=1` (L1), `class_weight=None` |
+
+### Problemer vi løste
+| Problem | Årsag | Løsning |
+|---|---|---|
+| Tie-reglen fra B03 ville give leakage i top 41 | Sæsonens egne indbrud kendes ikke 1. oktober | Ties brydes med sidste sæsons indbrud, derefter boliger (B06/B07 del 3) |
+| `lbfgs` kan ikke L1 eller elastic net | Begrænsning i scikit-learn 1.9.1 | `solver="saga"` |
+| Gradient boosting kunne tage et tilfældigt valideringsudsnit | `early_stopping` bruger et tilfældigt split | `early_stopping=False` |
+| Target og use case passede ikke sammen | Rate-target vælger kvarterer med høj risiko pr. bolig, men få indbrud i alt | Ressourcen måles i boliger (B08) |
+| Advarsler fra joblib i loggen på Windows | Oprydning af arbejdsprocesser | Ingen betydning for resultaterne |
+
+### Kobling til kurset
+- **L3, L4:** modelfamilierne (træ, bagging, boosting, logistisk regression).
+- **L6:** tidsbaseret cross-validation, regularisering (`C`, `l1_ratio`), overfitting-tjek, testdata holdes væk.
+- **L7:** baseline, metrikvalg efter use case, precision og recall.
+- **L9:** PR-AUC og cumulative gain (Coens anbefaling til ledere).
+- **L10:** "tune all models equally", KISS, sammenhæng mellem use case, data, model og evaluering.
+- **Zanger-Tishler:** ejerboliger fravalgt i ablationen.
+
+### Næste skridt
+- Iteration 5 (`notebooks/04_evaluation_fairness.ipynb`): B09 (expected value), B10 (grupper til error analysis), B11 (fairness), feature importance og den ene testkørsel.
+- Gruppen udfylder begrundelserne for B05-B08 og findings-felterne i notebook 03.

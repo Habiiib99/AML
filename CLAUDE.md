@@ -81,7 +81,8 @@ Skriv **ikke** fortolkende "Finding"-tekster. Skriv i stedet en markdown-celle e
 | **Enhed** | Kvarter × sæson. Sæson navngives efter startåret: sæson 2015 = okt 2015 til mar 2016 |
 | **Forudsigelse** | 1. oktober, med data til og med august |
 | **Output** | Sandsynlighed pr. kvarter. Kommunen vælger top-k (ca. 10 %) i stedet for en 0,5-threshold |
-| **Nyttig når** | De udvalgte kvarterer fanger en større andel af sæsonens indbrud end **baseline: sidste sæsons top 10 %** (det kommunen realistisk ville gøre i dag) |
+| **Ressource** | Måles i **boliger**, ikke kvarterer: forebyggelsen (låsetjek, breve, rådgivning) koster pr. husstand (besluttet 27.11, target-spørgsmålet i B08) |
+| **Nyttig når** | De udvalgte kvarterer fanger **flere indbrud pr. dækket bolig** end de simple regler (**sidste sæsons rate** og **sidste sæsons antal**), når **samme andel af boligerne** dækkes |
 | **Kun Amsterdam** | Besluttet efter samtale med Coen (2,6 mio. rækker var for meget). Konsekvens: vi kan ikke påstå, at modellen virker i andre byer |
 | **Klassifikation, ikke regression** | Kommunen skal *vælge* kvarterer, og det passer til sparse data. Coen spørger sandsynligvis "why not regression?". Gruppen skal have et svar |
 | **Ingen clustering** | Coens feedback på projektforslaget |
@@ -103,10 +104,11 @@ Efter modelvalg: træn den valgte model på træning + validering og evaluer én
 
 ### 4.1 Indbrud (politiet/CBS, tabel 47022NED)
 - API: `https://dataderden.cbs.nl/ODataFeed/OData/47022NED/TypedDataSet` (**ODataFeed**; ODataApi understøtter ikke `$skip`). Max 10.000 rækker pr. kald, så der hentes side for side (funktionen `download()` i notebook 00).
-- Filter: `SoortMisdrijf eq '1.1.1 ' and substringof('BU', WijkenEnBuurten)`. **Bemærk mellemrummet efter `1.1.1`.** `1.1.1` = boligindbrud inkl. forsøg.
+- Filter: `SoortMisdrijf eq '1.1.1 ' and substringof('BU0363', WijkenEnBuurten)` (kun Amsterdam). **Bemærk mellemrummet efter `1.1.1`.** `1.1.1` = boligindbrud inkl. forsøg.
 - Kolonner: `WijkenEnBuurten` (fx `BU0363AA01`), `Perioden` (fx `2012MM01`), `GeregistreerdeMisdrijven_1` (antal), `SoortMisdrijf`, `ID`. I notebook 01 omdøbt til `buurt_code` og `burglaries`.
-- Hele landet: 14.730 kvarterer × 177 måneder (jan 2012 - sep 2026) = 2.607.210 rækker, 0 manglende. Gemt som `data/raw/47022NED_burglary_monthly_buurt.csv.gz`.
-- Amsterdam (`BU0363`): 517 kvarterer, 91.509 rækker. Gemt som `data/processed/amsterdam_burglary_monthly.csv.gz`.
+- Amsterdam (`BU0363`): 517 kvarterer × 177 måneder (jan 2012 - sep 2026) = 91.509 rækker, 0 manglende. Rådata gemt som `data/raw/47022NED_burglary_monthly_amsterdam.csv.gz` (data pr. 6.11.2026). Notebook 01 gemmer en version med år og måned i `data/processed/amsterdam_burglary_monthly.csv.gz`.
+- **Hent ikke igen:** CBS reviderer tabellen. En ny hentning 27.11.2026 havde oktober 2026 med og 36 reviderede kvarter-måneder. Notebook 00 henter kun, hvis filen mangler.
+- Landsfilen (14.730 kvarterer, 2.607.210 rækker) blev brugt i starten og er fjernet fra repoet ("Amsterdam fra start", 27.11.2026).
 - Politiets data bruger **2025-kvartergrænser for alle år** (harmoniseret).
 
 ### 4.2 Kvarterkendetegn (CBS Kerncijfers wijken en buurten, KWB)
@@ -117,7 +119,7 @@ Efter modelvalg: træn den valgte model på træning + validering og evaluer én
 - Gemeente, wijk og buurt står i samme tabel. Skjulte værdier (privatliv, små kvarterer) står som tomme eller `.`.
 
 ### 4.3 Kendte fund fra notebook 01 (kun fakta)
-- Indbrud topper i dec-jan og er lavest i juni. Okt-mar ≈ 58 % af alle indbrud.
+- Amsterdam: indbrud topper i januar og december og er lavest i juni. Okt-mar = 55,2 % af alle indbrud 2012-2025 (hele landet ca. 58 %).
 - Amsterdam: -74 % fra 2012 til 2025 (-43 % 2012-2019, -55 % 2019-2025).
 - Meget sparse data: median pr. kvarter pr. sæson var 5 i 2012 og 1 fra 2020. 24 % af kvartererne havde 0 i 2012, op til ca. 40 % senere. 90-percentilen er ca. 4-5 i de senere år.
 - **Bemærk:** notebook 01 viser også testsæsonerne i opsummeringer. Det er fint som beskrivelse, men **beslutninger må kun bygge på trænings- og valideringssæsoner.**
