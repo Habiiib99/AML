@@ -98,6 +98,6 @@ En mulighed D er at blande: fx både `lag1_count` og `lag1_rate` som percentiler
   - Gruppens begrundelse (kort): target er relativt (top-k inden for sæsonen), så features er også relative. Det gør dem robuste over for drift (faldet på 74 %).
 - **Baseline:**
   - Til gain-kurven rangerer baseline efter `lag1_rate` (sidste sæsons rate).
-  - Til top-k-udvælgelsen bruges sidste sæsons top 41 (rangeret efter rate med tie-reglen fra B03). **Fortolkning, der skal bekræftes:** baseline vælger altid 41 kvarterer, dvs. *uden* reglen om mindst 2 indbrud. Den adskiller sig derfor fra `lag1_hotspot`, som har 35-41 pr. sæson.
+  - Til top-k-udvælgelsen bruges sidste sæsons top 41 (rangeret efter rate med tie-reglen fra B03). **Bekræftet af gruppen:** baseline vælger altid 41 kvarterer, dvs. *uden* reglen om mindst 2 indbrud. Den adskiller sig derfor fra `lag1_hotspot`, som har 35-41 pr. sæson.
 
 **Begrundelse med egne ord:** _(udfyldes af gruppen)_
