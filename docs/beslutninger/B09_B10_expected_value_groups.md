@@ -119,8 +119,15 @@ De 414 kvarterer har 473.497 boliger og 879,5 indbrud pr. sæson.
 - **B10:** B er den mest robuste med kun 73 hotspots i validering. Stadsdeel kan stadig vises som beskrivelse, men tallene bliver meget usikre. Resultater pr. sæson (C) skal alligevel vises for test.
 - **Valget er gruppens.**
 
-**Gruppens beslutning:** _(udfyldes af gruppen)_
-- B09: _..._
-- B10: _..._
+**Gruppens beslutning:** (27.11.2026)
+- **B09: mulighed B.** Forskellen mellem model og regler ved samme andel af boliger, vist som tabel.
+  - Følsomhed: pris pr. indbrud **1.500 euro** (CBS-median) og **ca. 5.300 euro** (CBS-gennemsnit for tyveri, 256 mio. / 48.000). **6.600 euro bruges ikke.**
+  - Effekt: **26 %** (Vollaard & Van Ours 2011, verificeret af gruppen i abstractet: risikoen faldt fra 1,1 % til 0,8 % om året i nybyggeri) og **10 %** som antagelse for breve og rådgivning.
+  - Break-even fra mulighed C bruges kun som **én sætning i diskussionen**, ikke som tabel.
+  - Mulig motivation til introduktionen (citat fra abstractet hos Vollaard & Van Ours 2011): "does not target preventative measures at homes that are most at risk".
+- **B10: mulighed B.** Kvarterstørrelse i 3 grupper (**100-499, 500-999, 1000+** boliger) og **gentagne vs. nye hotspots**.
+  - Vises på validering nu og på test i den ene testkørsel.
+  - Stadsdeel bruges **ikke** i error analysis, men gemmes til fairness (B11).
+  - Resultater pr. sæson vises for test.
 
 **Begrundelse med egne ord:** _(udfyldes af gruppen)_

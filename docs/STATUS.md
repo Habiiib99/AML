@@ -3,23 +3,23 @@
 > Læs denne fil **først** i hver ny session, sammen med `CLAUDE.md`. Den, der slutter en session, opdaterer den, committer og pusher.
 > Slet den før aflevering (ligesom `CLAUDE.md`).
 
-**Sidst opdateret:** 27.11.2026, af Claude Code (iteration 5 startet, B09+B10-notat klar).
+**Sidst opdateret:** 27.11.2026, af Claude Code (B09 og B10 bygget på validering, B11-notat klar).
 
 ---
 
 ## 1. Lige nu
 
-- **Branch:** `claude/iteration-5-evaluation` (ny, pushet, ikke merget). Den bygger på `claude/iteration-4-models` → `claude/iteration-3-dataset` → `claude/iteration-2-kwb`. Pull requests for iteration 2-4 er måske ikke merget endnu. Tjek på GitHub.
-- **Iteration 4 er færdig** (på `claude/iteration-4-models`): notebook 03, `expl/03` (Kenneths version udvidet med trin 10 om B08) og log-udkast.
-- **Iteration 5 er startet:** `notebooks/04_evaluation_fairness.ipynb` træner den endelige model (logistisk regression R1) igen og giver samme validerings-AP som i notebook 03 (0,273). Derefter fakta til B09 og B10. **Ingen testresultater.**
-- **Venter på gruppen: B09 + B10** (`docs/beslutninger/B09_B10_expected_value_groups.md`).
-  - B09: expected value. Med effekt 26 % og 1.500-6.600 euro pr. indbrud betaler forebyggelsen sig kun ved ca. 1-7 euro pr. husstand. Forskellen mellem model og regler afhænger ikke af prisen pr. husstand.
-  - B10: grupper. Validering har kun 73 hotspots (3-17 pr. stadsdeel).
+- **Branch:** `claude/iteration-5-evaluation` (pushet, ikke merget). Den bygger på `claude/iteration-4-models` → `claude/iteration-3-dataset` → `claude/iteration-2-kwb`. Pull requests for iteration 2-4 er måske ikke merget endnu.
+- **B09 og B10 er besluttet og bygget** i `notebooks/04_evaluation_fairness.ipynb` (kun validering 2021-2022):
+  - **Expected value (B09):** ved 10 % af boligerne fanger modellen 23,1 flere indbrud end rate-reglen og 50,8 flere end antal-reglen pr. sæson. Det svarer til ca. 3.500-32.000 euro (rate) og 7.600-70.000 euro (antal) pr. sæson, afhængigt af effekt (10 % / 26 %) og pris (1.500 / 5.300 euro). Break-even: 0,51-4,70 euro pr. husstand.
+  - **Error analysis (B10):** modellen finder 67 % af hotspots i små kvarterer (100-499 boliger), men kun 19 % i store (1000+). Nye hotspots: modellen 39 %, rate-reglen 14 %. Gentagne: modellen 88 %, rate-reglen 100 %.
+- **Venter på gruppen: B11** (fairness, `docs/beslutninger/B11_fairness.md`). Største skævhed: herkomst. Modellen finder 58 % af hotspots i kvarterer med lav andel med herkomst uden for Europa og 31 % i kvarterer med høj andel. Mønsteret i base rates er vendt mellem træning og validering (drift).
+- **Ingen testresultater.**
 
 ## 2. Næste skridt
 
-1. Gruppen beslutter B09 og B10 med Cowork-Claude.
-2. Iteration 5 fortsætter: expected value og error analysis efter B09/B10, derefter B11 (fairness), feature importance og den ene testkørsel efter gruppens godkendelse.
+1. Gruppen beslutter B11 med Cowork-Claude.
+2. Iteration 5 fortsætter: fairness-måling og afbødning efter B11 (fittet på validering, aldrig på test), feature importance, og derefter **den ene testkørsel** efter gruppens godkendelse (logistisk regression R1 og de to regler, resultater pr. sæson og pr. B10-gruppe).
 3. Iteration 6: `AML_group14_final.ipynb`.
 4. Rapporten skrives parallelt.
 
@@ -43,8 +43,8 @@ Indbrud pr. 1.000 dækkede boliger (top 41): logistisk regression 4,22, rate-reg
 
 ## 4. Gruppens udestående
 
-- **B09 + B10** skal besluttes.
-- **Begrundelser med egne ord** mangler for B01-B08 i `docs/BEGRUNDELSER.md` (og i notaterne).
+- **B11** skal besluttes.
+- **Begrundelser med egne ord** mangler for B01-B10 i `docs/BEGRUNDELSER.md` (og i notaterne).
 - **Findings med egne ord** mangler i notebooks og forklarede notebooks (pladsholdere).
 - Projektloggen (`docs/PROJEKTLOG.md`) er udkast: iteration 2, 3, 4 og oprydningen skal godkendes.
 - Pull requests for iteration 2, 3 og 4 skal merges.

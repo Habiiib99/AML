@@ -24,6 +24,8 @@ Detaljerne står i de enkelte notater i `docs/beslutninger/`. Claude Code tilfø
 | B05 | Hvilke modeller | Besluttet | ☐ |
 | B06/B07 | Krydsvalidering, metrik, hyperparametre, KWB-ablation | Besluttet 27.11 | ☐ |
 | B08 | Target-spørgsmål (ressource i boliger), metrikker, KWB eller ej, endelig model | Besluttet 27.11 | ☐ |
+| B09 | Expected value: forskel mellem model og regler | Besluttet 27.11 | ☐ |
+| B10 | Grupper til error analysis | Besluttet 27.11 | ☐ |
 
 ---
 
@@ -252,6 +254,52 @@ Detaljerne står i de enkelte notater i `docs/beslutninger/`. Claude Code tilfø
 **Fravalgt:** Random forest (nummer to, mere kompleks og mere overfitting), gradient boosting (lavest på hovedmålet), beslutningstræ (mange ens sandsynligheder).
 
 **Hjælpespørgsmål:** Hvorfor den simpleste model, når de er lige gode (KISS, L10)? Hvorfor kun teste én model? Hvordan læser man koefficienterne, og hvorfor er de ikke årsager (L9)? Hvorfor er `C=100` næsten ingen regularisering, og hvad betyder L1?
+
+**Vores begrundelse (egne ord):**
+> _..._
+
+---
+
+## B09: Laver vi expected value, og med hvilke priser?
+**Rapportafsnit:** Results / Discussion
+**Beslutning:** **Mulighed B.** En tabel med **forskellen** mellem den endelige model og de to regler (sidste sæsons rate og antal), når der dækkes **samme andel af boligerne**. Følsomhed med pris pr. indbrud 1.500 euro og ca. 5.300 euro og effekt 26 % og 10 %. Break-even nævnes kun i én sætning i diskussionen.
+
+**Fakta, I kan bruge** (validering 2021-2022, gennemsnit pr. sæson):
+- De 414 kvarterer har 473.497 boliger og 879,5 indbrud pr. sæson.
+- Ved 10 % af boligerne (47.350) sker 161,5 indbrud i de boliger, modellen vælger, mod 138,4 (rate-regel) og 110,7 (antal-regel).
+- Fordi der dækkes lige mange boliger, er prisen pr. husstand den samme for alle metoder. Den går ud af forskellen, så vi behøver ikke antage den.
+- **Pris pr. indbrud:** CBS, Veiligheidsmonitor 2023: median 1.500 euro for tyveri fra bolig. Gennemsnit ca. 5.300 euro (256 mio. euro / 48.000 tilfælde). Kun materiel skade.
+- **Effekt:** Vollaard & Van Ours (2011): risikoen for indbrud faldt fra 1,1 % til 0,8 % om året i nybyggeri med indbygget sikring (ca. 26 %). 10 % er vores egen antagelse for breve og rådgivning.
+- Mulig motivation til introduktionen (Vollaard & Van Ours 2011): "does not target preventative measures at homes that are most at risk".
+- Break-even (én sætning): med disse priser betaler forebyggelsen sig kun ved få euro pr. husstand.
+
+**Fravalgt:**
+- **A, ingen expected value:** Coen nævnte expected value som en mulighed (L9), og den gør resultatet konkret for kommunen.
+- **C, fuld break-even-tabel:** kræver en antaget pris pr. husstand, som vi ikke har en kilde til (breve, rådgivning).
+- **6.600 euro pr. indbrud:** lagde to CBS-linjer sammen, som ikke handler om de samme tilfælde.
+
+**Hjælpespørgsmål:** Hvorfor er forskellen mellem metoderne uafhængig af prisen pr. husstand? Hvad sker der med konklusionen, hvis effekten kun er 10 %? Hvorfor er skaden pr. indbrud sandsynligvis for lav (ikke-materiel skade, politi)?
+
+**Vores begrundelse (egne ord):**
+> _..._
+
+---
+
+## B10: Hvilke grupper bruges til error analysis?
+**Rapportafsnit:** Results (error analysis)
+**Beslutning:** **Mulighed B.** Kvarterstørrelse i 3 grupper (**100-499, 500-999, 1000+** boliger) og **gentagne vs. nye hotspots**. Vises på validering nu og på test i den ene testkørsel. Resultater pr. sæson vises for test. Stadsdeel bruges ikke her, men gemmes til fairness (B11).
+
+**Fakta, I kan bruge** (træning og validering):
+- Validering har kun **73 hotspots**. Med 3 størrelsesgrupper bliver det 30, 27 og 16. Pr. stadsdeel ville det være 3-17.
+- Gentagne hotspots (også hotspot sidste sæson): 38 % i træning, 23 % i validering. Nye hotspots er altså de fleste.
+- Rate-reglen vælger næsten kun sidste sæsons hotspots, så gentagne/nye viser, om modellen finder mere end "sidste års liste".
+- Stadsdeel hænger formentlig sammen med indkomst og herkomst, så den hører til fairness-analysen.
+
+**Fravalgt:**
+- **A, også stadsdeel:** for få hotspots pr. stadsdeel (3-17) og overlap med fairness.
+- **C, også pr. sæson på validering:** endnu flere små tal. Pr. sæson vises i stedet for test.
+
+**Hjælpespørgsmål:** Hvorfor er grupper med få hotspots et problem? Hvad lærer kommunen af, at modellen er god eller dårlig til nye hotspots? Hvorfor holder vi error analysis og fairness adskilt?
 
 **Vores begrundelse (egne ord):**
 > _..._
