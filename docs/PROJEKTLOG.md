@@ -200,3 +200,64 @@ Forklaret version: `expl/03_iteration_explained.ipynb`. Beslutninger: B05, B06/B
 ### Næste skridt
 - Iteration 5 (`notebooks/04_evaluation_fairness.ipynb`): B09 (expected value), B10 (grupper til error analysis), B11 (fairness), feature importance og den ene testkørsel.
 - Gruppen udfylder begrundelserne for B05-B08 og findings-felterne i notebook 03.
+
+---
+
+## Iteration 5: Evaluering, fairness og test (`notebooks/04_evaluation_fairness.ipynb`) _(udkast, ikke godkendt)_
+
+Forklaret version: `expl/04_iteration_explained.ipynb` (ikke kørt, outputs kopieret fra testkørslen). Beslutninger: B09, B10, B11 og B12 (`docs/beslutninger/`).
+
+### Hvad gjorde vi?
+1. Fjernede testsæsonerne i første trin og trænede den endelige model (logistisk regression R1, B08) igen på 2013-2020. Tjekkede, at den gav samme validerings-AP som i notebook 03 (0,273).
+2. **B09:** fandt hollandske kilder til priser (CBS Veiligheidsmonitor 2023, Vollaard & Van Ours 2011) og beregnede expected value som **forskellen** mellem modellen og de to regler ved samme andel af boliger. Følsomhed: effekt 26 % / 10 % og pris 1.500 / 5.300 euro pr. indbrud.
+3. **B10:** error analysis på validering med udvælgelse inden for 10 % af boligerne: confusion matrix, 3 størrelsesgrupper (100-499, 500-999, 1000+) og gentagne vs. nye hotspots.
+4. **B11:** fairness på validering med herkomst (andel uden for Europa, tertiler) og indkomst som kontrol, målt med `MetricFrame` (som i øvelse 8). Afbødning med gruppe-kvoter i boligbudgettet, valgt blandt 231 fordelinger og fittet kun på validering (20 / 15 / 65 %). Kvoterne er gemt i `data/processed/fairness_quotas_origin.csv`.
+5. **B12:** skrev testplanen. Gruppen godkendte den 27.11.2026 (Habib Lemar Ahmad og Kenneth Blicher), inkl. svar på punkt a-d og en tilføjelse om rate-reglen pr. gruppe.
+6. Tørtestede testkoden på en kopi af notebooken uden for repoet, hvor validering stod i stedet for test. Den gav de kendte valideringstal.
+7. Kørte **den ene testkørsel** (trin 9) én gang fra top til bund: model trænet på 2013-2022 uden ny tuning, de to regler, hoved- og støttemål, expected value, error analysis, fairness før og efter kvoter, resultater pr. sæson og permutation importance. Committed med det samme (`fd18727`). Intet er ændret bagefter.
+8. Lavede `expl/04` uden at køre den.
+
+### Hvorfor?
+- Coen (L9) accepterer expected value med begrundede antagelser. Forskellen mellem metoder kræver kun to antagelser, fordi prisen pr. husstand er ens.
+- Error analysis (L7, disaggregation) viser, hvor modellen laver fejl.
+- Fairness skal måles **og** afbødes (kursusbeskrivelsen, Coen L10). Afbødningen skulle passe til en rangering med et budget i boliger.
+- Testdata må kun bruges én gang (L6, CLAUDE.md 3.1 og 7.1). Derfor blev alt låst i en godkendt plan først.
+
+### Hvad fik vi ud af det? (fakta)
+| | Validering 2021-2022 | Test 2023-2025 |
+|---|---|---|
+| Indbrud fanget ved 10 % af boligerne: model / rate-regel / antal-regel | 18,3 % / 15,8 % / 12,6 % (notebook 03) | 16,8 % / 14,4 % / 12,2 % |
+| Pr. 1.000 dækkede boliger (10 %): model / rate / antal | 3,42 / 2,93 / 2,38 | 2,97 / 2,59 / 2,19 |
+| AP: model / rate / antal | 0,273 / 0,196 / 0,101 | 0,184 / 0,147 / 0,100 |
+| Ekstra indbrud dækket af modellen ved 10 %: mod rate / mod antal | 23,1 / 50,8 pr. sæson | 19,5 / 37,4 pr. sæson |
+| Break-even pr. husstand ved 10 % | 0,51-4,70 euro | 0,44-4,08 euro |
+| Hotspots fundet, 100-499 / 500-999 / 1000+ boliger (model) | 20 af 30 / 14 af 27 / 3 af 16 | 16 af 26 / 19 af 45 / 4 af 36 |
+| Nye / gentagne hotspots fundet (model) | 22 af 56 / 15 af 17 | 24 af 91 / 15 af 16 |
+| Herkomst, hotspots fundet (lav / mellem / høj andel uden for Europa), model før kvoter | 22 af 38 / 10 af 19 / 5 af 16 | 28 af 54 / 8 af 31 / 3 af 22 |
+| Det samme efter kvoter | 15 af 38 / 7 af 19 / 7 af 16 | 16 af 54 / 6 af 31 / 9 af 22 |
+| Største TPR-forskel, herkomst: før / efter | 0,267 / 0,069 | 0,383 / 0,215 |
+| Største TPR-forskel, indkomst: før / efter | 0,133 / 0,424 | 0,088 / 0,311 |
+| Andel af indbrud fanget, model før / efter kvoter | 18,2 % / 15,0 % | 16,4 % / 13,9 % |
+| Største permutation importance (test) | | `lag3_mean_rate_pct` (fald i AP 0,067) |
+
+### Problemer vi løste
+| Problem | Årsag | Løsning |
+|---|---|---|
+| Godkendelsen af B12 stod ikke i filen | Den var ikke gemt i repoet | Testen blev ikke kørt, før gruppen havde indsat godkendelsen og svarene i chatten |
+| Risiko for kodefejl i den ene testkørsel | En fejl ville kræve en ny kørsel | Tørtest på validering i en kopi uden for repoet først |
+| Den forklarede notebook ville køre testen igen | `expl`-notebooks køres normalt | `expl/04` er bygget med kopierede outputs og en advarsel mod "Run All" |
+| `ThresholdOptimizer` (øvelse 8) passer ikke til et boligbudget og fittes på test i øvelsen | Øvelsens opsætning | Egne gruppe-kvoter, fittet kun på validering |
+| 6.600 euro pr. indbrud lagde to CBS-linjer sammen | Ikke de samme tilfælde | Gruppen valgte 1.500 og 5.300 euro (B09) |
+
+### Kobling til kurset
+- **L6:** testdata én gang, træn på træning + validering før test, ingen ny tuning.
+- **L7:** error analysis (disaggregation), confusion matrix (sklearn: rækker = faktisk).
+- **L8:** fairness (equal opportunity, `MetricFrame`), fairness through unawareness virker ikke, allocative og representational harm. Toeslagenaffaire og Selbst et al. (formalism og solutionism) som forbehold.
+- **L9:** expected value med begrundede antagelser, cumulative gain, "hænger sammen med" i stedet for "forårsager".
+- **Øvelse 8:** `MetricFrame`, `selection_rate`, `true_positive_rate`, permutation importance.
+- **Vollaard & Van Ours (2011), CBS Veiligheidsmonitor 2023:** priser og effekt.
+
+### Næste skridt
+- Gruppen fortolker testresultaterne og skriver findings og begrundelser (B01-B12) med egne ord.
+- Iteration 6: `notebooks/AML_group14_final.ipynb` (én notebook, kun det rapporten bruger).
+- Pull requests for iteration 2-5 skal merges.

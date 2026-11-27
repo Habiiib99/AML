@@ -3,7 +3,7 @@
 > Læs denne fil **først** i hver ny session, sammen med `CLAUDE.md`. Den, der slutter en session, opdaterer den, committer og pusher.
 > Slet den før aflevering (ligesom `CLAUDE.md`).
 
-**Sidst opdateret:** 27.11.2026, af Claude Code (den ene testkørsel er gennemført, expl/04 lavet).
+**Sidst opdateret:** 27.11.2026, af Claude Code (iteration 5 afsluttet: testkørsel, expl/04 og log-udkast).
 
 ---
 
@@ -24,7 +24,7 @@
 ## 2. Næste skridt
 
 1. Gruppen fortolker testresultaterne med egne ord.
-2. Iteration 5 afsluttes: log-udkast for iteration 5 i `docs/PROJEKTLOG.md` (`expl/04` er lavet).
+2. Iteration 5 er afsluttet: `expl/04` og log-udkast for iteration 5 i `docs/PROJEKTLOG.md` er lavet (gruppen godkender loggen).
 3. Iteration 6: `AML_group14_final.ipynb`.
 4. Rapporten skrives parallelt.
 
@@ -51,7 +51,7 @@ Indbrud pr. 1.000 dækkede boliger (top 41): logistisk regression 4,22, rate-reg
 - **Fortolkning af testresultaterne** (findings med egne ord).
 - **Begrundelser med egne ord** mangler for B01-B12 i `docs/BEGRUNDELSER.md` (og i notaterne).
 - **Findings med egne ord** mangler i notebooks og forklarede notebooks (pladsholdere).
-- Projektloggen (`docs/PROJEKTLOG.md`) er udkast: iteration 2, 3, 4 og oprydningen skal godkendes.
+- Projektloggen (`docs/PROJEKTLOG.md`) er udkast: iteration 2, 3, 4, 5 og oprydningen skal godkendes.
 - Pull requests for iteration 2, 3 og 4 skal merges.
 - Spørgsmål til Coen skal sendes **senest 8. december** (bl.a. én eller flere notebooks i afleveringen).
 - Kenneth skal være collaborator på `Habiiib99/AML`.
