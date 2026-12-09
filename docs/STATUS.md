@@ -3,7 +3,7 @@
 > Læs denne fil **først** i hver ny session, sammen med `CLAUDE.md`. Den, der slutter en session, opdaterer den, committer og pusher.
 > Slet den før aflevering (ligesom `CLAUDE.md`).
 
-**Sidst opdateret:** 09.12.2026, af Claude Code (tillæg med understøttende fakta i den samlede notebook).
+**Sidst opdateret:** 09.12.2026, af Claude Code (58 %-tallet i expl/01, pladsholder om sæson, appendix 7 og omdøbning til `neighbourhood_code`).
 
 ---
 
@@ -14,12 +14,17 @@
   - Modeltabellen bygget fra rådata er identisk med den gemte.
   - Alle testtabeller er identiske med `fd18727`, undtagen feature importance-tabellen, hvor koefficienter og importance afviger med højst 0,0002 (`saga` uden `random_state`, varierer fra kørsel til kørsel).
 - **Tillæg (09.12):** "Appendix: Supporting facts cited in the report" sidst i den samlede notebook (nu 106 celler, ca. 6 minutter). Måned/kvartal/sæson, B01-robusthedstest, B02, B03 og B08-referencepunkter, beregnet kun på træning og validering. Testtabellerne er uændrede.
+- **Rettelser (09.12, anden runde):**
+  - `expl/01`: "ca. 58 %" er nu tydeligt markeret som et **nationalt** tal. Ny celle beregner Amsterdams andel i okt-mar for træningssæsonerne 2013-2020 (april 2013 til marts 2021): **53,0 %** (pr. sæsonår 44,9-56,6 %).
+  - Samlet notebook: pladsholdercelle efter sæsontabellen (A3), hvor gruppen skriver, hvorfor sæson og ikke måned eller kvartal (henviser til Appendix 1).
+  - Samlet notebook: **Appendix 7**, andel af hotspots pr. størrelsesgruppe (kvartiler af boliger og B10-grupperne), kun træningssæsonerne 2013-2020. Fx kvartil 1 (109-594 boliger): 17,8 % af rækkerne er hotspots, kvartil 4 (1.569-3.410 boliger): 4,7 %.
+  - Samlet notebook: `buurt_code` er omdøbt til `neighbourhood_code` (kun i den samlede notebook; de gemte filer i `data/processed/` og notebooks 00-04 bruger stadig `buurt_code`). Kørt fra top til bund uden fejl (110 celler, ca. 6 minutter). Alle validerings- og testtabeller er identiske med kørslen før omdøbningen. Forskelle kun i: kolonnebredde i viste `head()`-tabeller, tidsforbrug ved tuning, feature importance (højst 0,0001, saga-støj) og gain-plottet (41 pixels, samme støj som mellem tidligere kørsler).
 - **`expl/05_overblik.ipynb`** er lavet: den røde tråd, beslutningerne, begrænsninger og alle eksamensspørgsmål samlet. Ingen kode og ingen fortolkning af test.
 - **Venter på gruppen:** rapporten. Aflevering 11.12.2026 kl. 12:00.
 
 ## 2. Næste skridt
 
-1. Gruppen tjekker, at tallene i rapporten passer med tillægget i den samlede notebook.
+1. Gruppen tjekker, at tallene i rapporten passer med tillægget i den samlede notebook, og udfylder pladsholderne (sæsonvalget i A3 og Appendix 7).
 2. Rapporten skrives (findings og begrundelser med egne ord).
 3. Pull requests for iteration 2-6 merges.
 4. Før aflevering: tjeklisten i CLAUDE.md afsnit 12 (bl.a. slet `CLAUDE.md`, `CLAUDE.local.md` og `docs/STATUS.md`).
