@@ -3,7 +3,7 @@
 > Læs denne fil **først** i hver ny session, sammen med `CLAUDE.md`. Den, der slutter en session, opdaterer den, committer og pusher.
 > Slet den før aflevering (ligesom `CLAUDE.md`).
 
-**Sidst opdateret:** 09.12.2026, af Claude Code (omskrivning af de forklarede notebooks, expl/02 færdig til gennemlæsning).
+**Sidst opdateret:** 09.12.2026, af Claude Code (alle hollandske navne oversat til engelsk fra notebook 01; expl/02 venter på gennemlæsning).
 
 ---
 
@@ -20,7 +20,13 @@
   - `expl/01`: "ca. 58 %" er nu tydeligt markeret som et **nationalt** tal. Ny celle beregner Amsterdams andel i okt-mar for træningssæsonerne 2013-2020 (april 2013 til marts 2021): **53,0 %** (pr. sæsonår 44,9-56,6 %).
   - Samlet notebook: pladsholdercelle efter sæsontabellen (A3), hvor gruppen skriver, hvorfor sæson og ikke måned eller kvartal (henviser til Appendix 1).
   - Samlet notebook: **Appendix 7**, andel af hotspots pr. størrelsesgruppe (kvartiler af boliger og B10-grupperne), kun træningssæsonerne 2013-2020. Fx kvartil 1 (109-594 boliger): 17,8 % af rækkerne er hotspots, kvartil 4 (1.569-3.410 boliger): 4,7 %.
-  - Samlet notebook: `buurt_code` er omdøbt til `neighbourhood_code` (kun i den samlede notebook; de gemte filer i `data/processed/` og notebooks 00-04 bruger stadig `buurt_code`). Kørt fra top til bund uden fejl (110 celler, ca. 6 minutter). Alle validerings- og testtabeller er identiske med kørslen før omdøbningen. Forskelle kun i: kolonnebredde i viste `head()`-tabeller, tidsforbrug ved tuning, feature importance (højst 0,0001, saga-støj) og gain-plottet (41 pixels, samme støj som mellem tidligere kørsler).
+  - Samlet notebook: `buurt_code` er omdøbt til `neighbourhood_code`. Kørt fra top til bund uden fejl (110 celler, ca. 6 minutter). Alle validerings- og testtabeller er identiske med kørslen før omdøbningen. Forskelle kun i: kolonnebredde i viste `head()`-tabeller, tidsforbrug ved tuning, feature importance (højst 0,0001, saga-støj) og gain-plottet (41 pixels, samme støj som mellem tidligere kørsler).
+- **Hollandsk → engelsk (09.12, tredje runde):** alle hollandske navne er oversat til engelsk **i notebook 01, trin 2**, lige efter indlæsningen af rådata (dictionary `DUTCH_TO_ENGLISH`). KWB-kolonner oversættes dér, hvor de læses ind (`clean_kwb`, notebook 03 og 04). Kun filerne i `data/raw/` og notebook 00 har stadig hollandske navne (rådata, gemt som hentet).
+  - Nye navne: `neighbourhood_code`, `period`, `crime_type`, `district` (wijk), `borough` (stadsdeel), `district_lag1_rate(_pct)`, `borough_lag1_rate`, `avg_income_per_resident`, `share_lowest_40pct_income`, `origin_outside_europe`, `residents`. KWB-niveauet hedder nu `neighbourhood` i stedet for `Buurt`.
+  - Ordbøger: expl/00 (ny celle), expl/01 trin 2 (fuld tabel: hollandsk, dansk, engelsk), nb01 (ny markdown-celle), samlet notebook A1, expl/02 ordliste.
+  - `data/processed/` er gendannet med de engelske navne. Kun overskriften i `model_table.csv` er ændret; alle 5.382 rækker er identiske.
+  - Notebooks 01-04, den samlede notebook og expl/01-03 er kørt igen fra top til bund uden fejl. expl/04 har fået outputs kopieret fra notebook 04. Notebook 04 og den samlede notebook kørte testdelen igen med **præcis samme kode** (ingen ny brug af testsættet). Alle validerings- og testtabeller er identiske, når navnene oversættes. Forskelle kun i tidsforbrug ved tuning og saga-støj (feature importance ±0,0001, trænings-AP for logistisk regression 0,402/0,403).
+  - Docs og beslutningsnotater bruger de nye navne. **Rapporten skal skrive `district_lag1_rate` (ikke `wijk_lag1_rate`), og "bydel/borough" i stedet for stadsdeel.**
 - **`expl/05_overblik.ipynb`** er lavet: den røde tråd, beslutningerne, begrænsninger og alle eksamensspørgsmål samlet. Ingen kode og ingen fortolkning af test.
 - **Venter på gruppen:** rapporten. Aflevering 11.12.2026 kl. 12:00.
 
