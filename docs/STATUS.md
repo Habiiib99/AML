@@ -3,7 +3,7 @@
 > Læs denne fil **først** i hver ny session, sammen med `CLAUDE.md`. Den, der slutter en session, opdaterer den, committer og pusher.
 > Slet den før aflevering (ligesom `CLAUDE.md`).
 
-**Sidst opdateret:** 27.11.2026, af Claude Code (iteration 6: samlet notebook og overblik).
+**Sidst opdateret:** 09.12.2026, af Claude Code (tillæg med understøttende fakta i den samlede notebook).
 
 ---
 
@@ -13,12 +13,13 @@
 - **`notebooks/AML_group14_final.ipynb`** er lavet: én notebook, 93 celler, kører fra top til bund på ca. 5 minutter. Den indeholder data, target, features, baselines, de 4 tunede modeller (runde 1), ablationen (runde 2 med KWB), den endelige model, kvoterne og testkørslen med error analysis, fairness og feature importance.
   - Modeltabellen bygget fra rådata er identisk med den gemte.
   - Alle testtabeller er identiske med `fd18727`, undtagen feature importance-tabellen, hvor koefficienter og importance afviger med højst 0,0002 (`saga` uden `random_state`, varierer fra kørsel til kørsel).
+- **Tillæg (09.12):** "Appendix: Supporting facts cited in the report" sidst i den samlede notebook (nu 106 celler, ca. 6 minutter). Måned/kvartal/sæson, B01-robusthedstest, B02, B03 og B08-referencepunkter, beregnet kun på træning og validering. Testtabellerne er uændrede.
 - **`expl/05_overblik.ipynb`** er lavet: den røde tråd, beslutningerne, begrænsninger og alle eksamensspørgsmål samlet. Ingen kode og ingen fortolkning af test.
-- **Venter på gruppen:** fortolkning af testresultaterne og rapporten. Tjek om rapporten henviser til faktaceller, der ikke er med i den samlede notebook.
+- **Venter på gruppen:** rapporten. Aflevering 11.12.2026 kl. 12:00.
 
 ## 2. Næste skridt
 
-1. Gruppen tjekker, om rapporten bruger faktaceller, der ikke er med i den samlede notebook.
+1. Gruppen tjekker, at tallene i rapporten passer med tillægget i den samlede notebook.
 2. Rapporten skrives (findings og begrundelser med egne ord).
 3. Pull requests for iteration 2-6 merges.
 4. Før aflevering: tjeklisten i CLAUDE.md afsnit 12 (bl.a. slet `CLAUDE.md`, `CLAUDE.local.md` og `docs/STATUS.md`).

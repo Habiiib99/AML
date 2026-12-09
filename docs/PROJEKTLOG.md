@@ -295,3 +295,15 @@ Branch: `claude/iteration-6-final` (lavet ud fra `claude/iteration-5-evaluation`
 - Gruppen tjekker, om rapporten henviser til faktaceller, der ikke er med i den samlede notebook (fx robusthedstesten i B01 eller referencepunkterne i notebook 03).
 - Rapporten skrives. Findings og begrundelser med egne ord.
 - Pull requests for iteration 2-6 skal merges.
+
+### Tillæg i den samlede notebook (09.12.2026) _(udkast)_
+Tilføjet "Appendix: Supporting facts cited in the report" sidst i `notebooks/AML_group14_final.ipynb` (nu 106 celler, ca. 6 minutter). Kun træning og validering (til og med 2022). Testkørslen er ikke ændret: 18 af 19 testtabeller er stadig identiske med `fd18727`, feature importance afviger højst 0,0002.
+
+| Tillæg | Tal (beregnet i notebooken) |
+|---|---|
+| 1. Måned, kvartal, sæson (414 kvarterer, 2012-2022) | Andel med 0 indbrud: kvarter-måned 57,1 %, kvarter-kvartal 28,7 %, kvarter-sæson 15,2 %. Median: 0, 1 og 3. Kvartaler: Q1 28,2 %, Q2 21,2 %, Q3 23,2 %, Q4 27,5 % |
+| 2. B01 | KWB 2023 og 2025: 517 af 517 koder. Robusthedstest: 22 af 3.888 labels skifter (0,6 %). KWB 2013-2022: 0 af 517 (henvisning til notebook 01, kræver nye downloads) |
+| 3. B02 | Median-grænse 10,32 pr. 1.000 boliger, 1 indbrud er nok under 96,9 boliger. 103 kvarterer og 200 af 19.973 indbrud (1,0 %) udelades |
+| 4. B03 | Percentil-regel 420 → 403, top 41 410 → 393 labels (17 fjernet, alle med 1 indbrud, 109-215 boliger) |
+| 5. B08 (validering) | Andel af indbrud: antal-regel 19,9 %, perfekt rate-model 20,0 %, øvre grænse 32,6 %. Boliger dækket: antal-regel 15,9 %, modeller 3,8-5,0 %. Pr. 1.000 dækkede boliger: modeller 3,88-4,25, rate-regel 3,11, antal-regel 2,32 |
+| 6. Hele landet | 14.730 kvarterer, 2.607.210 rækker (markdown med henvisning til 47022NED og udtrækket 6.11.2026) |
