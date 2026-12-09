@@ -1,4 +1,4 @@
-buurt_code,season,split,hotspot,lag1_rate_pct,lag1_count_pct,lag3_mean_count_pct,lag3_mean_rate_pct,apr_aug_count_pct,wijk_lag1_rate_pct,lag1_hotspot,baseline_lag1_rate,baseline_top41,burglaries,dwellings,wijk,stadsdeel
+neighbourhood_code,season,split,hotspot,lag1_rate_pct,lag1_count_pct,lag3_mean_count_pct,lag3_mean_rate_pct,apr_aug_count_pct,district_lag1_rate_pct,lag1_hotspot,baseline_lag1_rate,baseline_top41,burglaries,dwellings,district,borough
 BU0363AA01,2013,train,0,0.04830917874396135,0.04830917874396135,0.04830917874396135,0.04830917874396135,0.3997584541062802,0.4867149758454106,0,0.0,0,0,242,AA,A
 BU0363AA01,2014,train,0,0.050724637681159424,0.050724637681159424,0.030193236714975844,0.030193236714975844,0.0748792270531401,0.23067632850241546,0,0.0,0,1,242,AA,A
 BU0363AA01,2015,train,0,0.4227053140096618,0.14009661835748793,0.057971014492753624,0.07004830917874397,0.3393719806763285,0.12198067632850242,0,4.132231404958678,0,0,242,AA,A

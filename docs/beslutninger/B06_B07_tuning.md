@@ -171,7 +171,7 @@ Med 5 folds (del 1, mulighed B) og gitter A: 42 x 5 = 210, 120 x 5 = 600, 54 x 5
 ### Ikke foreslået her, og hvorfor
 | Kendetegn | Grund |
 |---|---|
-| Indkomst (fx `GemiddeldInkomenPerInwoner_81`, `HuishoudensMetEenLaagInkomen_87`) og WOZ-værdi (`GemiddeldeWOZWaardeVanWoningen_36`, 2 mangler) | Kandidater til **følsom egenskab** i fairness-analysen (B11). Handler om beboerne. Kan påvirke, hvor ofte indbrud anmeldes (forsikring), jf. Zanger-Tishler (CLAUDE.md 7.4) |
+| Indkomst (fx `GemiddeldInkomenPerInwoner_81` = `avg_income_per_resident`, `HuishoudensMetEenLaagInkomen_87`) og WOZ-værdi (`GemiddeldeWOZWaardeVanWoningen_36`, 2 mangler) | Kandidater til **følsom egenskab** i fairness-analysen (B11). Handler om beboerne. Kan påvirke, hvor ofte indbrud anmeldes (forsikring), jf. Zanger-Tishler (CLAUDE.md 7.4) |
 | Herkomst (fx `BuitenEuropa_19`) | Kandidat til følsom egenskab (B11). Bør ikke være en feature (L8, stigmatisering) |
 | Energi- og uddannelseskolonner | Mange manglende værdier (op til 350 af 414) |
 

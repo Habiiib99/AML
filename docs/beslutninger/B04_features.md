@@ -16,14 +16,14 @@ KWB-kendetegn (fx WOZ-værdi, andel lejeboliger) er **ikke** med her. De venter 
 | `lag3_mean_count` | Gns. antal indbrud de seneste 3 sæsoner | 0,199 | Sæson 2013 har kun 1, sæson 2014 kun 2 tidligere sæsoner |
 | `apr_aug_count` | Antal indbrud april-august samme år | 0,199 | Nyeste information før 1. oktober |
 | `lag1_hotspot` | Var kvarteret hotspot sidste sæson? (0/1) | 0,206 | Svarer til baseline (sidste sæsons hotspots) |
-| `wijk_lag1_rate` | Rate i kvarterets wijk sidste sæson (108 wijken) | 0,272 | Kvarterets egne indbrud indgår i wijkens tal |
-| `stadsdeel_lag1_rate` | Rate i kvarterets stadsdeel sidste sæson (8 stadsdelen) | 0,167 | Meget grov opdeling |
+| `district_lag1_rate` | Rate i kvarterets distrikt sidste sæson (108 distrikter) | 0,272 | Kvarterets egne indbrud indgår i distriktets tal |
+| `borough_lag1_rate` | Rate i kvarterets bydel sidste sæson (8 bydele) | 0,167 | Meget grov opdeling |
 
 AP = average precision (PR-AUC) for featuren alene, beregnet inden for hver sæson. Andelen af hotspots er ca. 0,1, så en tilfældig rækkefølge giver en AP på ca. 0,1.
 
 **Spørgsmål til gruppen i del 1:**
 - Hvilke af de 7 features kommer med?
-- Wijk, stadsdeel eller begge? (korrelation 0,65)
+- Distrikt, bydel eller begge? (korrelation 0,65)
 - `lag3_mean_count` for sæson 2013-2014: gennemsnit over de sæsoner, der findes (sådan er den beregnet nu), eller starte træningen i 2015?
 
 ## Del 2: Absolutte eller relative værdier?
@@ -73,7 +73,7 @@ En mulighed D er at blande: fx både `lag1_count` og `lag1_rate` som percentiler
 - Inden for én sæson giver rå værdi og percentil præcis samme AP (samme rækkefølge). Puljet er forskellen lille for én feature alene.
 
 *Korrelation (Spearman, træning):*
-- `lag1_count` og `lag3_mean_count`: 0,89. `lag1_count` og `lag1_rate`: 0,78. `wijk_lag1_rate` og `stadsdeel_lag1_rate`: 0,65. `lag1_hotspot` og `apr_aug_count`: 0,10.
+- `lag1_count` og `lag3_mean_count`: 0,89. `lag1_count` og `lag1_rate`: 0,78. `district_lag1_rate` og `borough_lag1_rate`: 0,65. `lag1_hotspot` og `apr_aug_count`: 0,10.
 
 *Tjek for leakage:*
 - Seneste måned i `apr_aug_count` er august. Lag-features bruger kun sæson *t*-1 og tidligere (slutter i marts *t*).
@@ -87,12 +87,12 @@ En mulighed D er at blande: fx både `lag1_count` og `lag1_rate` som percentiler
 ## Teknisk vurdering
 - **Del 2:** Det rå niveau falder kraftigt, og en model, der lærer af alle sæsoner samlet, ser langt flere høje værdier i de tidlige sæsoner. Percentiler (C) fjerner det problem helt og er nemmest at forsvare over for drift. Målt på én feature alene er forskellen lille, men den kan blive større, når modellen kombinerer flere features og skal bruges på senere sæsoner.
 - **Rate eller antal:** `lag1_rate` er klart den stærkeste enkeltfeature, men noget af styrken kan komme af, at den deler nævner med target. Teknisk er det mest robuste at have begge med (fx som percentiler), så ablationen i iteration 4 kan vise, hvad hver bidrager med.
-- **Del 1:** `wijk_lag1_rate` er stærkere end `stadsdeel_lag1_rate` (0,272 mod 0,167). `lag1_count` og `lag3_mean_count` ligner hinanden meget (0,89).
+- **Del 1:** `district_lag1_rate` er stærkere end `borough_lag1_rate` (0,272 mod 0,167). `lag1_count` og `lag3_mean_count` ligner hinanden meget (0,89).
 - **Valget er gruppens.**
 
 **Gruppens beslutning:**
-- **Del 1, features (7):** `lag1_rate`, `lag1_count`, `lag3_mean_count`, `lag3_mean_rate` (ny), `apr_aug_count`, `lag1_hotspot` og `wijk_lag1_rate`.
-  - `stadsdeel_lag1_rate` bruges **ikke** som feature. Stadsdeel gemmes som kolonne til error analysis og fairness senere.
+- **Del 1, features (7):** `lag1_rate`, `lag1_count`, `lag3_mean_count`, `lag3_mean_rate` (ny), `apr_aug_count`, `lag1_hotspot` og `district_lag1_rate`.
+  - `borough_lag1_rate` bruges **ikke** som feature. Bydel gemmes som kolonne til error analysis og fairness senere.
   - `lag3` beregnes som gennemsnit over de sæsoner, der findes. Træningen starter i 2013.
 - **Del 2:** Percentiler inden for sæsonen for alle numeriske features. `lag1_hotspot` forbliver 0/1.
   - Gruppens begrundelse (kort): target er relativt (top-k inden for sæsonen), så features er også relative. Det gør dem robuste over for drift (faldet på 74 %).

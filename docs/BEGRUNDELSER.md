@@ -99,19 +99,19 @@ Detaljerne står i de enkelte notater i `docs/beslutninger/`. Claude Code tilfø
 ## B04: Hvilke features, og hvorfor relative værdier?
 **Rapportafsnit:** Data (feature engineering)
 **Beslutning:**
-- **Features:** `lag1_rate`, `lag1_count`, `lag3_mean_count`, `lag3_mean_rate`, `apr_aug_count`, `wijk_lag1_rate` som **percentiler inden for sæsonen**, plus `lag1_hotspot` (0/1).
-- `stadsdeel` er ikke feature, men gemmes til error analysis og fairness.
+- **Features:** `lag1_rate`, `lag1_count`, `lag3_mean_count`, `lag3_mean_rate`, `apr_aug_count`, `district_lag1_rate` som **percentiler inden for sæsonen**, plus `lag1_hotspot` (0/1).
+- `borough` er ikke feature, men gemmes til error analysis og fairness.
 - `lag3` beregnes over de sæsoner, der findes.
 - **Baseline:** sidste sæsons top 41 efter rate (altid 41). Gain-kurven rangerer efter `lag1_rate`.
 
 **Fakta, I kan bruge** (kun træning 2013-2020):
 - Alle features bruger kun data til og med **31. august** (tjekket to gange).
 - Indbrud faldt 74 %. Rangeres rå tal samlet, kommer **92 af de øverste 10 % fra 2013, men kun 12 fra 2020**.
-- Styrke for én feature alene (AP, tilfældig ≈ 0,10): `lag1_rate` 0,33, `wijk_lag1_rate` 0,27, `lag1_hotspot` 0,21, `lag1_count` 0,20, `stadsdeel` 0,17.
+- Styrke for én feature alene (AP, tilfældig ≈ 0,10): `lag1_rate` 0,33, `district_lag1_rate` 0,27, `lag1_hotspot` 0,21, `lag1_count` 0,20, `borough` 0,17.
 - `lag1_rate` deler boligtal med target. Det er en lille fejl jf. robusthedstesten i B01.
 - Modeltabel: 5.382 rækker (414 kvarterer × 13 sæsoner).
 
-**Fravalgt:** Rå antal og rater (påvirkes af faldet over tid). Stadsdeel som feature (svag og grov).
+**Fravalgt:** Rå antal og rater (påvirkes af faldet over tid). Bydel som feature (svag og grov).
 
 **Hjælpespørgsmål:** Hvorfor percentiler, når indbrud faldt 74 %? Var alle features kendt 1. oktober? Kan fælles boligtal i feature og target gøre modellen for god?
 
@@ -288,16 +288,16 @@ Detaljerne står i de enkelte notater i `docs/beslutninger/`. Claude Code tilfø
 
 ## B10: Hvilke grupper bruges til error analysis?
 **Rapportafsnit:** Results (error analysis)
-**Beslutning:** **Mulighed B.** Kvarterstørrelse i 3 grupper (**100-499, 500-999, 1000+** boliger) og **gentagne vs. nye hotspots**. Vises på validering nu og på test i den ene testkørsel. Resultater pr. sæson vises for test. Stadsdeel bruges ikke her, men gemmes til fairness (B11).
+**Beslutning:** **Mulighed B.** Kvarterstørrelse i 3 grupper (**100-499, 500-999, 1000+** boliger) og **gentagne vs. nye hotspots**. Vises på validering nu og på test i den ene testkørsel. Resultater pr. sæson vises for test. Bydel bruges ikke her, men gemmes til fairness (B11).
 
 **Fakta, I kan bruge** (træning og validering):
-- Validering har kun **73 hotspots**. Med 3 størrelsesgrupper bliver det 30, 27 og 16. Pr. stadsdeel ville det være 3-17.
+- Validering har kun **73 hotspots**. Med 3 størrelsesgrupper bliver det 30, 27 og 16. Pr. bydel ville det være 3-17.
 - Gentagne hotspots (også hotspot sidste sæson): 38 % i træning, 23 % i validering. Nye hotspots er altså de fleste.
 - Rate-reglen vælger næsten kun sidste sæsons hotspots, så gentagne/nye viser, om modellen finder mere end "sidste års liste".
-- Stadsdeel hænger formentlig sammen med indkomst og herkomst, så den hører til fairness-analysen.
+- Bydel hænger formentlig sammen med indkomst og herkomst, så den hører til fairness-analysen.
 
 **Fravalgt:**
-- **A, også stadsdeel:** for få hotspots pr. stadsdeel (3-17) og overlap med fairness.
+- **A, også bydel:** for få hotspots pr. bydel (3-17) og overlap med fairness.
 - **C, også pr. sæson på validering:** endnu flere små tal. Pr. sæson vises i stedet for test.
 
 **Hjælpespørgsmål:** Hvorfor er grupper med få hotspots et problem? Hvad lærer kommunen af, at modellen er god eller dårlig til nye hotspots? Hvorfor holder vi error analysis og fairness adskilt?
@@ -310,7 +310,7 @@ Detaljerne står i de enkelte notater i `docs/beslutninger/`. Claude Code tilfø
 ## B11: Fairness: følsom egenskab, kriterium og afbødning
 **Rapportafsnit:** Results / Discussion
 **Beslutning:**
-- **Egenskab:** herkomst (andel indbyggere med herkomst uden for Europa, KWB 2023, delt i 3 lige store grupper). Indkomst vises ved siden af som kontrol, men afbødes ikke. Stadsdeel bruges ikke.
+- **Egenskab:** herkomst (andel indbyggere med herkomst uden for Europa, KWB 2023, delt i 3 lige store grupper). Indkomst vises ved siden af som kontrol, men afbødes ikke. Bydel bruges ikke.
 - **Kriterium:** TPR pr. gruppe (equal opportunity): andel af gruppens hotspots og indbrud, der fanges ved 10 % af boligerne. Antal vises altid ved siden af (fx "5 af 16").
 - **Afbødning:** gruppe-kvoter i boligbudgettet. Kvoterne fittes kun på validering og bruges uændret på test. Hovedmålet vises før og efter.
 
@@ -329,7 +329,7 @@ Detaljerne står i de enkelte notater i `docs/beslutninger/`. Claude Code tilfø
 - Demographic parity (selection rate): ville flytte forebyggelse væk fra hotspots.
 - Bounded group loss: svær at forklare og mest lavet til regression.
 - `ThresholdOptimizer` (øvelse 8): passer ikke til et budget i boliger, og øvelsen fitter den på test, hvilket vi ikke må.
-- Stadsdeel: for få hotspots pr. bydel (3-17).
+- Bydel: for få hotspots pr. bydel (3-17).
 
 **Forbehold:**
 - Kvoter efter herkomst i en kommunal fordelingsregel er juridisk og etisk følsomt (toeslagenaffaire, Selbsts formalism- og solutionism-fælder).

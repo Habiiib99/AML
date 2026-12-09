@@ -34,7 +34,7 @@ Fravalgte modeller (KNN, neuralt net) skal begrundes i rapporten, uanset hvad I 
 - **Størrelse:** 3.312 træningsrækker (8 sæsoner x 414) og 828 valideringsrækker (2 x 414).
 - **Features:** 7. Seks percentiler mellem 0 og 1 og én 0/1-feature (`lag1_hotspot`). Ingen manglende værdier.
 - **Klassebalance:** 320 hotspots i træning (9,7 %) og 73 i validering (8,8 %).
-- **Antal forskellige værdier pr. feature (træning):** fra 120 (`apr_aug_count_pct`) til 537 (`wijk_lag1_rate_pct`). `lag1_hotspot` har 2.
+- **Antal forskellige værdier pr. feature (træning):** fra 120 (`apr_aug_count_pct`) til 537 (`district_lag1_rate_pct`). `lag1_hotspot` har 2.
 - **Ens rækker:** 3.282 af 3.312 træningsrækker har en unik kombination af features. 47 rækker deler kombination med en anden række, og ingen af dem er hotspots.
 - **Korrelation:** nogle features ligner hinanden meget (Spearman 0,89 mellem `lag1_count` og `lag3_mean_count`, se B04). Det betyder noget for, hvordan koefficienter i logistisk regression kan læses.
 - **Skala:** features er allerede på samme skala (0-1). Logistisk regression skal stadig standardiseres i en `Pipeline` før regularisering (L6).

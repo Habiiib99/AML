@@ -77,7 +77,7 @@ Forklaret version: `expl/02_iteration_explained.ipynb`. Beslutninger: B03 og B04
 2. Lagde boligtal fra KWB 2023 på (B01) og beholdt kun kvarterer med mindst 100 boliger (B02): 414 kvarterer.
 3. Beregnede fakta om ties og om en regel om mindst 2 indbrud (sæson 2013-2022). **B03:** fast top-k (41 pr. sæson, tie-regel: flest indbrud, derefter flest boliger) og mindst 2 indbrud.
 4. Byggede target for alle sæsoner og tjekkede det mod versionen fra faktadelen (0 afvigelser).
-5. Byggede 7 mulige features, der kun bruger data til og med 31. august: lag-features (antal og rate), gennemsnit over 3 sæsoner, april-august samme år, sidste sæsons hotspot-status og rate i wijk og stadsdeel.
+5. Byggede 7 mulige features, der kun bruger data til og med 31. august: lag-features (antal og rate), gennemsnit over 3 sæsoner, april-august samme år, sidste sæsons hotspot-status og rate i distrikt og bydel.
 6. Beregnede fakta om drift, average precision og korrelation (kun træningssæsoner 2013-2020). **B04:** 7 features som percentiler inden for sæsonen, plus `lag1_hotspot` som 0/1.
 7. Lagde baseline-kolonner på: sidste sæsons rate (gain-kurve) og sidste sæsons top 41 (top-k).
 8. Gemte `data/processed/model_table.csv` med tidsbaseret split og kørte sanity-tjek.
@@ -108,7 +108,7 @@ Forklaret version: `expl/02_iteration_explained.ipynb`. Beslutninger: B03 og B04
 | Percentil-reglen gav 42 og ikke 41 hotspots | pandas interpolerer 90-percentilen mellem to kvarterer | B03: fast top-k med præcis 41 |
 | `lag3` mangler for sæson 2013-2014 | Data starter i 2012, så der er kun 1 eller 2 tidligere sæsoner | Gennemsnit over de sæsoner, der findes (B04) |
 | 0/1-kolonner blev til 0.0/1.0 | `shift` giver tomme værdier for sæson 2012, og så bliver kolonnen decimaltal | Lavet om til hele tal, efter sæson 2012 er fjernet |
-| Risiko for at bruge april-august fra det forkerte år | Sæson *t* slutter i år *t*+1 | Tjekket uafhængigt ud fra `Perioden`-teksten (0 forskelle) |
+| Risiko for at bruge april-august fra det forkerte år | Sæson *t* slutter i år *t*+1 | Tjekket uafhængigt ud fra `period`-teksten (0 forskelle) |
 
 ### Kobling til kurset
 - **L2 og L10, leakage:** alle features slutter senest 31. august. Testsæsonerne er ikke brugt til noget.

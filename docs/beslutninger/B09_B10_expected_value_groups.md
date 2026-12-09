@@ -61,9 +61,9 @@ De 414 kvarterer har 473.497 boliger og 879,5 indbrud pr. sæson.
 ## Del 2 (B10): Hvilke grupper bruges til error analysis?
 
 ### Fakta fra data (kun træning og validering)
-**Stadsdeel** (første bogstav i wijk-koden. Navne ud fra KWB's wijk-navne):
+**Bydel** (første bogstav i distrikt-koden. Navne ud fra KWB's distrikt-navne):
 
-| Stadsdeel | Kvarterer | Hotspots træning (8 sæsoner) | Hotspots validering (2 sæsoner) | Indbrud validering |
+| Bydel | Kvarterer | Hotspots træning (8 sæsoner) | Hotspots validering (2 sæsoner) | Indbrud validering |
 |---|---|---|---|---|
 | A (Centrum) | 67 | 28 | 17 | 258 |
 | E (West) | 61 | 15 | 11 | 359 |
@@ -91,16 +91,16 @@ De 414 kvarterer har 473.497 boliger og 879,5 indbrud pr. sæson.
 | Gentagne (også hotspot sidste sæson) | 122 (38 %) | 17 (23 %) |
 | Nye (ikke hotspot sidste sæson) | 198 (62 %) | 56 (77 %) |
 
-- Validering har kun **73 hotspots** i alt. Pr. stadsdeel er det 3-17, pr. størrelsesgruppe 7-27. Fx kan 1 ekstra fanget hotspot i stadsdeel M ændre andelen med 33 procentpoint (1 af 3).
+- Validering har kun **73 hotspots** i alt. Pr. bydel er det 3-17, pr. størrelsesgruppe 7-27. Fx kan 1 ekstra fanget hotspot i bydel M ændre andelen med 33 procentpoint (1 af 3).
 - Med 3 størrelsesgrupper (100-499, 500-999, 1000+) bliver det 30, 27 og 16 hotspots i validering.
 - Stadsdelene har meget forskellige hotspot-andele i træning (fx F 90 og K 12), men i validering ser det anderledes ud (F 10, K 11).
-- Stadsdeel og indkomst/herkomst hænger formentlig sammen. Det er relevant for fairness (B11), så de to analyser bør ikke blandes sammen.
+- Bydel og indkomst/herkomst hænger formentlig sammen. Det er relevant for fairness (B11), så de to analyser bør ikke blandes sammen.
 
 ### Mulighederne
-| | A: Alle tre (stadsdeel, størrelse, gentagne/nye) | B: Størrelse (3 grupper) + gentagne/nye | C: A + resultater pr. sæson |
+| | A: Alle tre (bydel, størrelse, gentagne/nye) | B: Størrelse (3 grupper) + gentagne/nye | C: A + resultater pr. sæson |
 |---|---|---|---|
 | **Hvad det betyder i praksis** | Hovedmål og støttemål vist pr. gruppe i de tre opdelinger | Kun de to opdelinger med flest hotspots pr. gruppe | Som A, plus hver valideringssæson (og senere testsæson) for sig |
-| **Fordele** | Dækker de tre ideer i CLAUDE.md. Stadsdeel er let at forklare for kommunen | Mindre støj. Gentagne/nye svarer på "finder modellen mere end sidste sæsons liste?" | Viser drift (L2), som CLAUDE.md beder om |
+| **Fordele** | Dækker de tre ideer i CLAUDE.md. Bydel er let at forklare for kommunen | Mindre støj. Gentagne/nye svarer på "finder modellen mere end sidste sæsons liste?" | Viser drift (L2), som CLAUDE.md beder om |
 | **Ulemper og risici** | Stadsdel med 3-5 hotspots giver meget usikre tal. Overlapper med fairness | Ingen geografisk opdeling | Endnu flere små tal |
 | **Konsekvens for resten af projektet** | 3 tabeller i error analysis | 2 tabeller | 3-4 tabeller. Pr. sæson skal alligevel vises for test (CLAUDE.md iteration 5 punkt 6) |
 | **Kobling til kurset** | L7 (disaggregation, spam-eksemplet) | L7, L10 (KISS) | L7, L2 (drift) |
@@ -116,7 +116,7 @@ De 414 kvarterer har 473.497 boliger og 879,5 indbrud pr. sæson.
 
 ## Teknisk vurdering
 - **B09:** C giver det mest brugbare svar til kommunen og passer til Coens råd om begrundede antagelser. B er et godt minimum, fordi den kun kræver to antagelser. Effekten på 26 % er den svageste antagelse: den gælder låse i nybyggeri, er ikke tjekket i selve artiklen, og breve har sandsynligvis en mindre effekt. Uanset valget bør resultatet vises for flere værdier (en lille følsomhedsanalyse), ikke kun ét tal.
-- **B10:** B er den mest robuste med kun 73 hotspots i validering. Stadsdeel kan stadig vises som beskrivelse, men tallene bliver meget usikre. Resultater pr. sæson (C) skal alligevel vises for test.
+- **B10:** B er den mest robuste med kun 73 hotspots i validering. Bydel kan stadig vises som beskrivelse, men tallene bliver meget usikre. Resultater pr. sæson (C) skal alligevel vises for test.
 - **Valget er gruppens.**
 
 **Gruppens beslutning:** (27.11.2026)
@@ -127,7 +127,7 @@ De 414 kvarterer har 473.497 boliger og 879,5 indbrud pr. sæson.
   - Mulig motivation til introduktionen (citat fra abstractet hos Vollaard & Van Ours 2011): "does not target preventative measures at homes that are most at risk".
 - **B10: mulighed B.** Kvarterstørrelse i 3 grupper (**100-499, 500-999, 1000+** boliger) og **gentagne vs. nye hotspots**.
   - Vises på validering nu og på test i den ene testkørsel.
-  - Stadsdeel bruges **ikke** i error analysis, men gemmes til fairness (B11).
+  - Bydel bruges **ikke** i error analysis, men gemmes til fairness (B11).
   - Resultater pr. sæson vises for test.
 
 **Begrundelse med egne ord:** _(udfyldes af gruppen)_

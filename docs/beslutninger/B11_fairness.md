@@ -14,10 +14,10 @@
 ### Mulige følsomme egenskaber (KWB 2023, kvarterniveau)
 | Egenskab | Kolonne | CBS' definition (kort) | Mangler (414) | Median (min-max) |
 |---|---|---|---|---|
-| Indkomst | `GemiddeldInkomenPerInwoner_81` | Gennemsnitlig personlig indkomst pr. person i private husstande (x 1.000 euro) | 1 | 39,1 (17,3-105,4) |
-| Lav indkomst | `k_40PersonenMetLaagsteInkomen_82` | Andel personer blandt landets 40 % med lavest personlig indkomst (%) | 0 | 37,1 % (8,0-78,7) |
+| Indkomst | `avg_income_per_resident` | Gennemsnitlig personlig indkomst pr. person i private husstande (x 1.000 euro) | 1 | 39,1 (17,3-105,4) |
+| Lav indkomst | `share_lowest_40pct_income` | Andel personer blandt landets 40 % med lavest personlig indkomst (%) | 0 | 37,1 % (8,0-78,7) |
 | Herkomst uden for Europa | `BuitenEuropa_19` / `AantalInwoners_5` | Andel indbyggere med herkomst uden for Europa (CBS' herkomst-inddeling, født i eller uden for Holland) | 0 | 34 % (6-88) |
-| Stadsdeel | første bogstav i wijk-koden | Bydel (8 stk.) | 0 | |
+| Bydel | første bogstav i distrikt-koden | Bydel (8 stk.) | 0 | |
 
 - Indkomst og herkomst følges ad: Spearman -0,71 mellem gennemsnitlig indkomst og andel uden for Europa. Af de 139 kvarterer med lavest indkomst har 111 også den højeste andel uden for Europa.
 - I notebooken er indkomst og herkomst delt i **3 lige store grupper (tertiler)** á ca. 138 kvarterer. Det er et lille teknisk valg til fakta. Den endelige opdeling er en del af B11.
@@ -54,19 +54,19 @@
 | Indkomst | Rate-regel | 0,045 | 0,014 | 6,0 pp |
 | Herkomst | Model | **0,188** | **0,266** | 9,7 pp |
 | Herkomst | Rate-regel | 0,094 | 0,184 | 5,2 pp |
-| Stadsdeel | Model | 0,402 | 0,727 | 23,8 pp |
-| Stadsdeel | Rate-regel | 0,271 | 0,394 | 24,6 pp |
+| Bydel | Model | 0,402 | 0,727 | 23,8 pp |
+| Bydel | Rate-regel | 0,271 | 0,394 | 24,6 pp |
 
 - **Herkomst:** modellen finder 58 % af hotspots i kvarterer med lav andel uden for Europa, men kun 31 % i kvarterer med høj andel. Forskellen (0,27) er større end for rate-reglen (0,18).
 - **Indkomst:** TPR ligger tæt (0,48-0,61). Modellen dækker lidt flere boliger i kvarterer med høj indkomst (12,6 % mod 9,7 %).
-- **Stadsdeel:** meget store forskelle, men med 3-17 hotspots pr. stadsdeel (fx S og M har 3) er tallene meget usikre.
+- **Bydel:** meget store forskelle, men med 3-17 hotspots pr. bydel (fx S og M har 3) er tallene meget usikre.
 - **Usikkerhed:** 16-38 hotspots pr. tertil i validering. 1 hotspot mere eller mindre i gruppen "høj andel uden for Europa" ændrer TPR med ca. 0,06.
 
 ---
 
 ## Del 1: Hvilken følsom egenskab?
 
-| | A: Herkomst (andel uden for Europa, tertiler) | B: Indkomst (gennemsnitlig indkomst, tertiler) | C: Stadsdeel | D: Både herkomst og indkomst |
+| | A: Herkomst (andel uden for Europa, tertiler) | B: Indkomst (gennemsnitlig indkomst, tertiler) | C: Bydel | D: Både herkomst og indkomst |
 |---|---|---|---|---|
 | **Hvad det betyder i praksis** | Fairness måles mellem kvarterer med lav, mellem og høj andel med herkomst uden for Europa | Mellem kvarterer med lav, mellem og høj indkomst | Mellem de 8 bydele | To analyser side om side. Afbødning på én af dem |
 | **Fordele** | Den største skævhed i data. Slidet (L8) nævner, at etnicitet kan hænge sammen med kvarter. Hollandsk kontekst: toeslagenaffaire | Mindre følsom at bruge. Hænger sammen med anmeldelse (forsikring, Zanger-Tishler) | Let at forklare for kommunen | Viser, om skævheden handler om indkomst eller herkomst (de følges ad, -0,71) |
@@ -102,14 +102,14 @@ Vores udvælgelse er en **rangering med et budget i boliger**, ikke en fast thre
 3. "Hvad kostede afbødningen i fangede indbrud, og var det det værd?"
 
 ## Teknisk vurdering
-- **Del 1:** A (herkomst) har den største skævhed i data, og den er den mest relevante i hollandsk kontekst. Indkomst følger herkomst tæt (-0,71), så den kan vises ved siden af som kontrol. Stadsdeel giver for små grupper.
+- **Del 1:** A (herkomst) har den største skævhed i data, og den er den mest relevante i hollandsk kontekst. Indkomst følger herkomst tæt (-0,71), så den kan vises ved siden af som kontrol. Bydel giver for små grupper.
 - **Del 2:** B (TPR pr. gruppe) passer bedst til en use case, hvor udvælgelse er en fordel, der skal gå til dem med høj risiko. Demographic parity ville flytte forebyggelse væk fra hotspots. D er en god formidling af B i vores enhed (boliger).
 - **Del 3:** A (kvoter i boligbudgettet) passer bedst til vores rangering og er lettest at forklare. B er tættest på øvelse 8, men passer dårligt til et budget i boliger.
 - **Usikkerhed:** grupperne har 16-38 hotspots i validering, og mønsteret er vendt mellem træning og validering (drift). Skævheden kan delvist være tilfældig. Det skal stå i diskussionen.
 - **Valget er gruppens.**
 
 **Gruppens beslutning:** (27.11.2026)
-- **Del 1 (egenskab):** **herkomst** (andel med herkomst uden for Europa, tertiler) er den følsomme egenskab. **Indkomst** (tertiler) vises ved siden af som kontrol, men afbødes ikke. **Stadsdeel bruges ikke** i fairness.
+- **Del 1 (egenskab):** **herkomst** (andel med herkomst uden for Europa, tertiler) er den følsomme egenskab. **Indkomst** (tertiler) vises ved siden af som kontrol, men afbødes ikke. **Bydel bruges ikke** i fairness.
 - **Del 2 (kriterium):** **TPR pr. gruppe (equal opportunity)**, formidlet som andel af gruppens **hotspots** og **indbrud** fanget ved 10 % af boligerne. **Antal vises altid ved siden af andelen** (fx "5 af 16").
 - **Del 3 (afbødning):** **A, gruppe-kvoter i boligbudgettet**, fittet **kun på validering** og brugt **uændret på test**. Hovedmålet vises før og efter afbødning.
 
