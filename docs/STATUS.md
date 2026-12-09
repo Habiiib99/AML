@@ -3,13 +3,15 @@
 > Læs denne fil **først** i hver ny session, sammen med `CLAUDE.md`. Den, der slutter en session, opdaterer den, committer og pusher.
 > Slet den før aflevering (ligesom `CLAUDE.md`).
 
-**Sidst opdateret:** 09.12.2026, af Claude Code (58 %-tallet i expl/01, pladsholder om sæson, appendix 7 og omdøbning til `neighbourhood_code`).
+**Sidst opdateret:** 09.12.2026, af Claude Code (omskrivning af de forklarede notebooks, expl/02 færdig til gennemlæsning).
 
 ---
 
 ## 1. Lige nu
 
-- **Branch:** `claude/iteration-6-final` (pushet, ikke merget). Lavet ud fra `claude/iteration-5-evaluation`, fordi iteration 2-5 ikke er merget til `main` endnu.
+- **Aktuel branch:** `claude/expl-rewrite` (lavet ud fra `claude/iteration-6-final`, pushet, ikke merget). Omskrivning af de forklarede notebooks, så de har samme kvalitet som expl/00 og expl/01: "Hvor er vi i historien", ordliste før trinnene, gennemgående eksempel-kvarter (`BU0363FD03`), "Gentaget fra notebook 01", beslutningsafsnit med spørgsmål, muligheder og fakta, og "Det tager vi med videre" efter hvert trin. Koden er uændret (kun nye eksempel-celler, der viser kvarteret).
+  - **expl/02 er færdig og venter på, at Habib læser den.** Derefter expl/03, expl/04 og expl/05_overblik, med et commit efter hver.
+- **Branch for iteration 6:** `claude/iteration-6-final` (pushet, ikke merget). Lavet ud fra `claude/iteration-5-evaluation`, fordi iteration 2-5 ikke er merget til `main` endnu.
 - **`notebooks/AML_group14_final.ipynb`** er lavet: én notebook, 93 celler, kører fra top til bund på ca. 5 minutter. Den indeholder data, target, features, baselines, de 4 tunede modeller (runde 1), ablationen (runde 2 med KWB), den endelige model, kvoterne og testkørslen med error analysis, fairness og feature importance.
   - Modeltabellen bygget fra rådata er identisk med den gemte.
   - Alle testtabeller er identiske med `fd18727`, undtagen feature importance-tabellen, hvor koefficienter og importance afviger med højst 0,0002 (`saga` uden `random_state`, varierer fra kørsel til kørsel).
