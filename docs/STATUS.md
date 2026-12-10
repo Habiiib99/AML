@@ -51,6 +51,8 @@
 - **`expl/05_overblik.ipynb`** er lavet: den røde tråd, beslutningerne, begrænsninger og alle eksamensspørgsmål samlet. Ingen kode og ingen fortolkning af test.
 - **Venter på gruppen:** rapporten. Aflevering 11.12.2026 kl. 12:00.
 
+- **Afleveringsfil (10.12, branch `claude/submission`):** `submission/AML_burglary_hotspots_amsterdam.ipynb` er en anonym kopi af den samlede notebook, lavet med `tools/make_submission.py`. Ingen navne, intet gruppenummer, ingen henvisninger til interne filer (CLAUDE.md, docs, expl, notebook 01-04, commits), ingen danske pladsholdere. Kode og outputs er identiske (scriptet tjekker det). Ikke kørt igen. Ændres den samlede notebook, køres scriptet igen.
+
 ## 2. Næste skridt
 
 0. **Merge `claude/expl-rewrite` før afleveringen.** Den indeholder nu også ændringer i `notebooks/AML_group14_final.ipynb` (ordvalg og PNG-figuren). Habib læser expl/01-05 igennem og omskriver udkastene.
