@@ -3,7 +3,7 @@
 > Læs denne fil **først** i hver ny session, sammen med `CLAUDE.md`. Den, der slutter en session, opdaterer den, committer og pusher.
 > Slet den før aflevering (ligesom `CLAUDE.md`).
 
-**Sidst opdateret:** 09.12.2026, af Claude Code (expl/04 omskrevet og venter på gennemlæsning).
+**Sidst opdateret:** 10.12.2026, af Claude Code (Del A: "captured" → "covered" i final notebook, expl og docs).
 
 ---
 
@@ -32,6 +32,11 @@
   - `data/processed/` er gendannet med de engelske navne. Kun overskriften i `model_table.csv` er ændret; alle 5.382 rækker er identiske.
   - Notebooks 01-04, den samlede notebook og expl/01-03 er kørt igen fra top til bund uden fejl. expl/04 har fået outputs kopieret fra notebook 04. Notebook 04 og den samlede notebook kørte testdelen igen med **præcis samme kode** (ingen ny brug af testsættet). Alle validerings- og testtabeller er identiske, når navnene oversættes. Forskelle kun i tidsforbrug ved tuning og saga-støj (feature importance ±0,0001, trænings-AP for logistisk regression 0,402/0,403).
   - Docs og beslutningsnotater bruger de nye navne. **Rapporten skal skrive `district_lag1_rate` (ikke `wijk_lag1_rate`), og "bydel/borough" i stedet for stadsdeel.**
+- **Ordvalg (10.12, Del A):** "burglaries captured" kunne lyde, som om tyve bliver fanget. Alle labels, kolonnenavne, figurtitler og aksetekster om **indbrud** hedder nu *covered* ("share of burglaries covered", "burglaries covered (10%)"), og funktionen hedder `covered_burglaries`. Hotspots hedder stadig *found*. På dansk: "dækket" om indbrud, "fundet" om hotspots.
+  - **`claude/expl-rewrite` indeholder nu også ændringer i `notebooks/AML_group14_final.ipynb`.** Den skal merges, før vi afleverer.
+  - Kun tekst er ændret, ingen logik. Den samlede notebook er kørt fra top til bund (279 s, ingen fejl). Alle validerings- og testtabeller er identiske med kørslen før (sammenlignet celle for celle). Forskelle kun i tidsforbrug ved tuning, saga-støj (feature importance ±0,0001, trænings-AP 0,402/0,403) og linjebrydning i én tabel.
+  - Figuren til rapporten (gain-kurve med boliger, test) gemmes nu som PNG: `figures/gain_curve_dwellings_test.png` (200 dpi).
+  - expl/03 er kørt igen (samme tal). expl/04: trin 1-8 kørt igen, testen **ikke** kørt igen (kun tekst i outputs omdøbt, figuren taget fra den samlede notebook).
 - **`expl/05_overblik.ipynb`** er lavet: den røde tråd, beslutningerne, begrænsninger og alle eksamensspørgsmål samlet. Ingen kode og ingen fortolkning af test.
 - **Venter på gruppen:** rapporten. Aflevering 11.12.2026 kl. 12:00.
 
@@ -45,8 +50,8 @@
 ## 3. Besluttet: target, use case og model (B08, 27.11)
 
 - **Use case:** target (rate pr. 1.000 boliger, top 41, B03) beholdes. Kommunens **ressource måles i boliger**, ikke kvarterer, fordi forebyggelsen (låsetjek, breve, rådgivning) koster pr. husstand.
-- **Nyttig når:** de udvalgte kvarterer fanger **flere indbrud pr. dækket bolig** end de simple regler (sidste sæsons rate og sidste sæsons antal), når **samme andel af boligerne** dækkes.
-- **Hovedmål:** gain-kurve med andel af boliger på x-aksen, rapporteret ved 10 % (plus 5 % og 20 %), og indbrud fanget pr. 1.000 dækkede boliger. **Støttemål:** AP, precision@41, andel af hotspots fanget.
+- **Nyttig når:** de udvalgte kvarterer dækker **flere indbrud pr. dækket bolig** end de simple regler (sidste sæsons rate og sidste sæsons antal), når **samme andel af boligerne** dækkes.
+- **Hovedmål:** gain-kurve med andel af boliger på x-aksen, rapporteret ved 10 % (plus 5 % og 20 %), og indbrud dækket pr. 1.000 dækkede boliger. **Støttemål:** AP, precision@41, andel af hotspots fundet.
 - **Model:** logistisk regression R1 (uden KWB). Nummer to: random forest R1. Beslutningstræet fravalgt (mange ens sandsynligheder).
 - **Test** køres kun på logistisk regression R1 og de to regler (rate og antal).
 

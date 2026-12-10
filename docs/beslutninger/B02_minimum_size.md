@@ -64,7 +64,7 @@
 2. "Hvad gør kommunen med de kvarterer, I har smidt ud?"
 3. "Valgte I grænsen ud fra testdata?" (Svar: nej, kun sæson 2013-2022.)
 
-**Teknisk vurdering:** A lader små kvarterer fylde meget i target: kvarterer med 1-49 boliger får 19 % af hotspot-labels, men står kun for 0,6 % af indbruddene. Det passer dårligt til en use case, hvor kommunen vil fange flest mulige indbrud. Forskellen mellem B og C er lille (10 kvarterer og 66 indbrud), og C kan begrundes direkte med, at 1 indbrud er nok til at blive hotspot under ca. 96 boliger. D koster mærkbart flere indbrud. Teknisk er B eller C det mest oplagte. Et alternativ uden grænse er at ændre selve target (fx et minimum antal indbrud ud over raten). Det hænger sammen med B03 og er ikke undersøgt her. **Valget er gruppens.**
+**Teknisk vurdering:** A lader små kvarterer fylde meget i target: kvarterer med 1-49 boliger får 19 % af hotspot-labels, men står kun for 0,6 % af indbruddene. Det passer dårligt til en use case, hvor kommunen vil dække flest mulige indbrud. Forskellen mellem B og C er lille (10 kvarterer og 66 indbrud), og C kan begrundes direkte med, at 1 indbrud er nok til at blive hotspot under ca. 96 boliger. D koster mærkbart flere indbrud. Teknisk er B eller C det mest oplagte. Et alternativ uden grænse er at ændre selve target (fx et minimum antal indbrud ud over raten). Det hænger sammen med B03 og er ikke undersøgt her. **Valget er gruppens.**
 
 **Gruppens beslutning:** Mulighed C. Minimum 100 boliger (KWB 2023). Kvarterer med færre boliger udelades i alle sæsoner.
 

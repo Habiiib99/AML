@@ -177,7 +177,7 @@ Forklaret version: `expl/03_iteration_explained.ipynb`. Beslutninger: B05, B06/B
 | Ties | Beslutningstræet har kun 30-36 forskellige sandsynligheder pr. sæson |
 | Andel af indbrud i de 41 | Modellerne 8,8-10,4 %, rate-baseline 9,0 %, antal-regel 19,9 %, perfekt rate-model 20,0 % |
 | Indbrud pr. 1.000 dækkede boliger | Modellerne 3,88-4,25, rate-baseline 3,11, antal-regel 2,32 (hele området ca. 1,9) |
-| Indbrud fanget ved 10 % af boligerne | Modellerne 17,1-18,4 %, rate-baseline 15,8 %, antal-regel 12,6 % |
+| Indbrud dækket ved 10 % af boligerne | Modellerne 17,1-18,4 %, rate-baseline 15,8 %, antal-regel 12,6 % |
 | Endelig model | Logistisk regression R1: `C=100`, `l1_ratio=1` (L1), `class_weight=None` |
 
 ### Problemer vi løste
@@ -226,7 +226,7 @@ Forklaret version: `expl/04_iteration_explained.ipynb` (ikke kørt, outputs kopi
 ### Hvad fik vi ud af det? (fakta)
 | | Validering 2021-2022 | Test 2023-2025 |
 |---|---|---|
-| Indbrud fanget ved 10 % af boligerne: model / rate-regel / antal-regel | 18,3 % / 15,8 % / 12,6 % (notebook 03) | 16,8 % / 14,4 % / 12,2 % |
+| Indbrud dækket ved 10 % af boligerne: model / rate-regel / antal-regel | 18,3 % / 15,8 % / 12,6 % (notebook 03) | 16,8 % / 14,4 % / 12,2 % |
 | Pr. 1.000 dækkede boliger (10 %): model / rate / antal | 3,42 / 2,93 / 2,38 | 2,97 / 2,59 / 2,19 |
 | AP: model / rate / antal | 0,273 / 0,196 / 0,101 | 0,184 / 0,147 / 0,100 |
 | Ekstra indbrud dækket af modellen ved 10 %: mod rate / mod antal | 23,1 / 50,8 pr. sæson | 19,5 / 37,4 pr. sæson |
@@ -237,7 +237,7 @@ Forklaret version: `expl/04_iteration_explained.ipynb` (ikke kørt, outputs kopi
 | Det samme efter kvoter | 15 af 38 / 7 af 19 / 7 af 16 | 16 af 54 / 6 af 31 / 9 af 22 |
 | Største TPR-forskel, herkomst: før / efter | 0,267 / 0,069 | 0,383 / 0,215 |
 | Største TPR-forskel, indkomst: før / efter | 0,133 / 0,424 | 0,088 / 0,311 |
-| Andel af indbrud fanget, model før / efter kvoter | 18,2 % / 15,0 % | 16,4 % / 13,9 % |
+| Andel af indbrud dækket, model før / efter kvoter | 18,2 % / 15,0 % | 16,4 % / 13,9 % |
 | Største permutation importance (test) | | `lag3_mean_rate_pct` (fald i AP 0,067) |
 
 ### Problemer vi løste

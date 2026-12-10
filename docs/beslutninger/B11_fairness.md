@@ -75,7 +75,7 @@
 
 ## Del 2: Hvilket fairness-kriterium?
 
-| | A: Selection rate (demographic parity) | B: TPR / recall pr. gruppe (equal opportunity) | C: Bounded group loss | D: Andel af gruppens indbrud fanget pr. dækket bolig |
+| | A: Selection rate (demographic parity) | B: TPR / recall pr. gruppe (equal opportunity) | C: Bounded group loss | D: Andel af gruppens indbrud dækket pr. dækket bolig |
 |---|---|---|---|---|
 | **Hvad det betyder i praksis** | Alle grupper skal have samme andel af kvartererne (eller boligerne) udvalgt | Alle grupper skal have samme andel af deres **hotspots** fundet | Fejlen (fx log loss) i hver gruppe skal være under en grænse | Variant af B i vores enhed: samme andel af gruppens indbrud dækket for samme ressource |
 | **Fordele** | Enkel. Ingen gruppe får mindre forebyggelse | Passer til use casen: hjælp dér, hvor risikoen er. Ingen gruppes hotspots bliver overset mere end andres | Beskytter den gruppe, modellen er dårligst til | Passer direkte til B08 (ressource i boliger) |
@@ -91,7 +91,7 @@ Vores udvælgelse er en **rangering med et budget i boliger**, ikke en fast thre
 | **Hvad det betyder i praksis** | Budgettet (10 % af boligerne) fordeles mellem grupperne, så kriteriet (fx TPR) bliver ens. Inden for hver gruppe rangeres efter modellens score. Kvoterne fittes på **validering** og bruges uændret på test | Én threshold pr. gruppe, fittet på **validering** (aldrig på test, som øvelse 8 gør). Giver 0/1 i stedet for en rangering | Logistisk regression trænes igen på 2013-2020 med en fairness-betingelse (fx equal opportunity). Rangeringen efter boliger bruges som før |
 | **Fordele** | Passer til vores rangering og boligbudget. Gennemsigtig og let at forklare for kommunen | Kendt fra øvelse 8. Standardværktøj | Modellen selv bliver mere fair. Rangeringen bevares |
 | **Ulemper og risici** | Egen kode (få linjer). Kvoter fittet på kun 2 sæsoner | Tager ikke højde for boligbudgettet. Kan give tilfældige (randomiserede) beslutninger. Svær at koble til gain-kurven | Giver en tilfældig blanding af modeller. Mest kompliceret. Ny tuning |
-| **Konsekvens for resten af projektet** | Hovedmålet vises før og efter afbødning (pris i fanget indbrud) | Som A, men på et andet beslutningsformat | Som A + ekstra træning |
+| **Konsekvens for resten af projektet** | Hovedmålet vises før og efter afbødning (pris i dækkede indbrud) | Som A, men på et andet beslutningsformat | Som A + ekstra træning |
 | **Kobling til kurset** | L8 (post-processing) | Øvelse 8, L8 | L8 (in-processing) |
 
 **Uanset valget:** vis hovedmålet (indbrud ved 10 % af boligerne) **før og efter** afbødning, så prisen for fairness er synlig. Fit aldrig noget på test.
@@ -99,7 +99,7 @@ Vores udvælgelse er en **rangering med et budget i boliger**, ikke en fast thre
 ## Hvad Coen kunne spørge om til eksamen
 1. "Hvorfor valgte I netop denne følsomme egenskab, og hvorfor er fairness through unawareness ikke nok?" (L8)
 2. "Hvorfor equal opportunity og ikke demographic parity i jeres use case?"
-3. "Hvad kostede afbødningen i fangede indbrud, og var det det værd?"
+3. "Hvad kostede afbødningen i dækkede indbrud, og var det det værd?"
 
 ## Teknisk vurdering
 - **Del 1:** A (herkomst) har den største skævhed i data, og den er den mest relevante i hollandsk kontekst. Indkomst følger herkomst tæt (-0,71), så den kan vises ved siden af som kontrol. Bydel giver for små grupper.
@@ -110,7 +110,7 @@ Vores udvælgelse er en **rangering med et budget i boliger**, ikke en fast thre
 
 **Gruppens beslutning:** (27.11.2026)
 - **Del 1 (egenskab):** **herkomst** (andel med herkomst uden for Europa, tertiler) er den følsomme egenskab. **Indkomst** (tertiler) vises ved siden af som kontrol, men afbødes ikke. **Bydel bruges ikke** i fairness.
-- **Del 2 (kriterium):** **TPR pr. gruppe (equal opportunity)**, formidlet som andel af gruppens **hotspots** og **indbrud** fanget ved 10 % af boligerne. **Antal vises altid ved siden af andelen** (fx "5 af 16").
+- **Del 2 (kriterium):** **TPR pr. gruppe (equal opportunity)**, formidlet som andel af gruppens **hotspots** og **indbrud** dækket ved 10 % af boligerne. **Antal vises altid ved siden af andelen** (fx "5 af 16").
 - **Del 3 (afbødning):** **A, gruppe-kvoter i boligbudgettet**, fittet **kun på validering** og brugt **uændret på test**. Hovedmålet vises før og efter afbødning.
 
 **Fravalgt / forbehold:**

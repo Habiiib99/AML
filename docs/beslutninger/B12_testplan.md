@@ -29,13 +29,13 @@ Random forest (nummer to) og de andre modeller køres **ikke** på test (B08).
 Alle metrikker beregnes **pr. testsæson (2023, 2024, 2025)** og som gennemsnit af de tre.
 
 **Hovedmål**
-1. **Gain-kurve med andel af boliger på x-aksen** (figur), og andel af sæsonens indbrud fanget ved **5 %, 10 % og 20 %** af boligerne (aflæst på kurven som i notebook 03).
-2. **Indbrud fanget pr. 1.000 dækkede boliger**, både ved udvælgelsen inden for 10 % af boligerne (som i notebook 04) og ved top 41 (som i B08).
+1. **Gain-kurve med andel af boliger på x-aksen** (figur), og andel af sæsonens indbrud dækket ved **5 %, 10 % og 20 %** af boligerne (aflæst på kurven som i notebook 03).
+2. **Indbrud dækket pr. 1.000 dækkede boliger**, både ved udvælgelsen inden for 10 % af boligerne (som i notebook 04) og ved top 41 (som i B08).
 
 **Støttemål**
 3. AP (PR-AUC).
 4. precision@41.
-5. Andel af hotspots fanget (ved 10 % af boligerne og ved top 41).
+5. Andel af hotspots fundet (ved 10 % af boligerne og ved top 41).
 
 **Expected value (B09)**
 6. Tabellen med forskellen mellem modellen og hver regel ved 5 %, 10 % og 20 % af boligerne: ekstra indbrud i de dækkede boliger, ekstra forebyggede indbrud og ekstra værdi for effekt 26 % / 10 % og pris 1.500 / 5.300 euro.
@@ -50,12 +50,12 @@ Udvælgelse: inden for 10 % af boligerne. For modellen og begge regler:
 
 ## 5. Fairness (B11)
 - Grupper: **herkomst** (andel uden for Europa, tertiler) og **indkomst** (tertiler, kontrol). Tertil-grænserne er de samme som på validering (KWB 2023 er fast).
-- Pr. gruppe: hotspots fanget og indbrud fanget ved 10 % af boligerne, **altid som "x af y" og som andel** (TPR = equal opportunity).
+- Pr. gruppe: hotspots fundet og indbrud dækket ved 10 % af boligerne, **altid som "x af y" og som andel** (TPR = equal opportunity).
 - **Før afbødning:** én fælles rangering.
 - **Efter afbødning:** kvoterne fra `fairness_quotas_origin.csv`, **uændrede**.
-- Hovedmålet (indbrud fanget, andel, pr. 1.000 dækkede boliger, hotspots fanget) **før og efter**, så prisen for fairness er synlig.
+- Hovedmålet (indbrud dækket, andel, pr. 1.000 dækkede boliger, hotspots fundet) **før og efter**, så prisen for fairness er synlig.
 - Indkomst vises før og efter som kontrol (afbødes ikke).
-- **Rate-reglen** pr. gruppe (herkomst og indkomst), kun som sammenligning (afbødes ikke): hotspots fanget ved 10 % af boligerne som "x af y" og som andel.
+- **Rate-reglen** pr. gruppe (herkomst og indkomst), kun som sammenligning (afbødes ikke): hotspots fundet ved 10 % af boligerne som "x af y" og som andel.
 
 ## 6. Feature importance
 - **Permutation importance** (`sklearn.inspection.permutation_importance`, som i øvelse 8) for logistisk regression på testsæsonerne, `scoring="average_precision"`, `n_repeats=30`, `random_state=0`.
@@ -79,14 +79,14 @@ Udvælgelse: inden for 10 % af boligerne. For modellen og begge regler:
 ## Fakta fra validering, der er relevante for testen
 (fra notebook 04, trin 5-8. Gennemsnit pr. sæson, 2021-2022)
 
-| Udvælgelse inden for 10 % af boligerne | Indbrud fanget | Andel af indbrud | Pr. 1.000 dækkede boliger | Hotspots fanget (af 36,5) |
+| Udvælgelse inden for 10 % af boligerne | Indbrud dækket | Andel af indbrud | Pr. 1.000 dækkede boliger | Hotspots fundet (af 36,5) |
 |---|---|---|---|---|
 | Model, før afbødning | 160,5 | 18,2 % | 3,42 | 18,5 |
 | Model, efter afbødning (kvoter) | 132,0 | 15,0 % | 2,91 | 14,5 |
 | Rate-regel | 134,5 | 15,3 % | 2,93 | 12,5 |
 | Antal-regel | 109,5 | 12,5 % | 2,38 | 3,0 |
 
-| Herkomst | Før: hotspots fanget | Efter: hotspots fanget |
+| Herkomst | Før: hotspots fundet | Efter: hotspots fundet |
 |---|---|---|
 | Lav andel uden for Europa | 22 af 38 (0,579) | 15 af 38 (0,395) |
 | Mellem | 10 af 19 (0,526) | 7 af 19 (0,368) |
@@ -99,7 +99,7 @@ Udvælgelse: inden for 10 % af boligerne. For modellen og begge regler:
 | Mellem indkomst | 14 af 23 (0,609) | 14 af 23 (0,609) |
 | Høj indkomst | 13 af 27 (0,481) | **5 af 27 (0,185)** |
 
-- Afbødningen mindsker forskellen på herkomst fra 0,27 til 0,07, men koster ca. 28,5 fangede indbrud pr. sæson (18,2 % → 15,0 % af indbruddene). Efter afbødning ligger modellen på niveau med rate-reglen.
+- Afbødningen mindsker forskellen på herkomst fra 0,27 til 0,07, men koster ca. 28,5 dækkede indbrud pr. sæson (18,2 % → 15,0 % af indbruddene). Efter afbødning ligger modellen på niveau med rate-reglen.
 - Afbødningen **skaber en ny skævhed på indkomst**: kvarterer med høj indkomst får fundet 5 af 27 hotspots mod 13 af 27 før. Det skyldes, at de to egenskaber følges ad (-0,71).
 - Kvoterne er valgt på de samme valideringsdata, så resultatet efter afbødning på validering er optimistisk. Testen viser, om de holder.
 
@@ -122,4 +122,4 @@ Godkendt 27.11.2026 af Habib Lemar Ahmad og Kenneth Blicher.
 - **c.** Permutation importance på test, `scoring="average_precision"`, `n_repeats=30`, `random_state=0`.
 - **d.** Indbrud pr. 1.000 dækkede boliger ved både 10 % af boligerne og top 41, med 10 % som hovedtal.
 
-**Tilføjelse (godkendt sammen med planen):** Rate-reglens hotspots fanget pr. gruppe vises kun som sammenligning (rate-reglen afbødes ikke), både for herkomst og indkomst, altid som "x af y" og som andel, ved 10 % af boligerne.
+**Tilføjelse (godkendt sammen med planen):** Rate-reglens hotspots fundet pr. gruppe vises kun som sammenligning (rate-reglen afbødes ikke), både for herkomst og indkomst, altid som "x af y" og som andel, ved 10 % af boligerne.

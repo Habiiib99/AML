@@ -27,7 +27,7 @@ De 414 kvarterer har 473.497 boliger og 879,5 indbrud pr. sæson.
 | 20 % | 1,07 (model), 0,99 (rate), 0,92 (antal) | 4,73 (model), 4,37 (rate), 4,06 (antal) |
 
 - Med disse antagelser betaler forebyggelsen sig kun, hvis den koster **få euro pr. husstand** (fx et brev eller en folder). Låse og hængsler til 200-500 euro pr. husstand betaler sig ikke alene på den materielle skade.
-- **Forskellen mellem model og regler** afhænger ikke af prisen pr. husstand, fordi der dækkes lige mange boliger. Ved 10 % af boligerne fanger modellen 23,1 flere indbrud end rate-reglen og 50,8 flere end antal-reglen pr. sæson. Med 26 % effekt er det 6,0 og 13,2 flere forebyggede indbrud, svarende til ca. 9.000-40.000 euro (rate-reglen) og 20.000-87.000 euro (antal-reglen) pr. sæson.
+- **Forskellen mellem model og regler** afhænger ikke af prisen pr. husstand, fordi der dækkes lige mange boliger. Ved 10 % af boligerne dækker modellen 23,1 flere indbrud end rate-reglen og 50,8 flere end antal-reglen pr. sæson. Med 26 % effekt er det 6,0 og 13,2 flere forebyggede indbrud, svarende til ca. 9.000-40.000 euro (rate-reglen) og 20.000-87.000 euro (antal-reglen) pr. sæson.
 
 ### Mulige kilder til priserne (fundet 27.11.2026)
 | Antagelse | Tal | Kilde | Bemærkning |
@@ -91,7 +91,7 @@ De 414 kvarterer har 473.497 boliger og 879,5 indbrud pr. sæson.
 | Gentagne (også hotspot sidste sæson) | 122 (38 %) | 17 (23 %) |
 | Nye (ikke hotspot sidste sæson) | 198 (62 %) | 56 (77 %) |
 
-- Validering har kun **73 hotspots** i alt. Pr. bydel er det 3-17, pr. størrelsesgruppe 7-27. Fx kan 1 ekstra fanget hotspot i bydel M ændre andelen med 33 procentpoint (1 af 3).
+- Validering har kun **73 hotspots** i alt. Pr. bydel er det 3-17, pr. størrelsesgruppe 7-27. Fx kan 1 ekstra fundet hotspot i bydel M ændre andelen med 33 procentpoint (1 af 3).
 - Med 3 størrelsesgrupper (100-499, 500-999, 1000+) bliver det 30, 27 og 16 hotspots i validering.
 - Stadsdelene har meget forskellige hotspot-andele i træning (fx F 90 og K 12), men i validering ser det anderledes ud (F 10, K 11).
 - Bydel og indkomst/herkomst hænger formentlig sammen. Det er relevant for fairness (B11), så de to analyser bør ikke blandes sammen.

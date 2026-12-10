@@ -40,7 +40,7 @@ Notatet har 5 dele. Del 1-4 er B06/B07. Del 5 er forslaget til KWB-kendetegn til
 | **Hvad det betyder i praksis** | Hvor højt hotspots ligger, når kvartererne sorteres efter sandsynlighed. Hele rangeringen tæller, mest toppen | Sandsynligheden for, at et tilfældigt hotspot rangeres over et tilfældigt ikke-hotspot | Andel hotspots blandt de 41 kvarterer med højest sandsynlighed. Præcis kommunens beslutning |
 | **Fordele** | Indbygget i scikit-learn. God ved ubalancerede data (ca. 10 % hotspots). Kontinuert, så små forbedringer kan ses | Indbygget. Velkendt (L9) | Passer direkte til use casen |
 | **Ulemper og risici** | Ikke præcis det samme som "top 41" | Påvirkes meget af de mange lette negative (bunden af rangeringen), som kommunen ikke bruger. Ser optimistisk ud ved ubalance | Grov: kan kun tage værdier i trin af 1/41 (ca. 0,024) pr. sæson. Skal skrives som egen scorer. Tie-reglen kan ikke bruges inde i en scorer (den kender ikke `lag1_count` og boliger) |
-| **Konsekvens for resten af projektet** | precision@41, andel fangede indbrud og gain-kurve rapporteres bagefter (B08) | Som A | GridSearch og rapport bruger samme mål |
+| **Konsekvens for resten af projektet** | precision@41, andel dækkede indbrud og gain-kurve rapporteres bagefter (B08) | Som A | GridSearch og rapport bruger samme mål |
 | **Kobling til kurset** | L7: "tune around the metric that fits the use case". L9: PR og ranking. Øvelse 8 | L9: ROC/AUC | L7, L9 (cumulative gain ved begrænsede ressourcer) |
 
 **Fakta: baseline (sidste sæsons rate / top 41) pr. sæson**
@@ -187,7 +187,7 @@ Med 5 folds (del 1, mulighed B) og gitter A: 42 x 5 = 210, 120 x 5 = 600, 54 x 5
 
 ## Teknisk vurdering
 - **Del 1:** B. Tuning og modelvalg på forskellige data, og valideringssæsonerne er rene, når modellerne sammenlignes.
-- **Del 2:** A (`average_precision`). Indbygget, kontinuert og god ved ubalance. precision@41, andel fangede indbrud og gain-kurve rapporteres bagefter i B08.
+- **Del 2:** A (`average_precision`). Indbygget, kontinuert og god ved ubalance. precision@41, andel dækkede indbrud og gain-kurve rapporteres bagefter i B08.
 - **Del 3:** A (`lag1_count`, derefter boliger). B er leakage.
 - **Del 4:** Gitrene ovenfor med `GridSearchCV` (A). De følger øvelserne og dækker de vigtigste parametre for hver model.
 - **Del 5:** Enfamilieboliger, ejerboliger og adressetæthed. Bygget før 2000 er svagest, fordi CBS har ændret definitionen.

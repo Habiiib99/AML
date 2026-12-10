@@ -192,19 +192,19 @@ Detaljerne står i de enkelte notater i `docs/beslutninger/`. Claude Code tilfø
 
 ## B08 (target-spørgsmålet): Hvad er kommunens ressource?
 **Rapportafsnit:** Introduction / Data / Results
-**Beslutning:** **Vej 1.** Target (rate pr. 1.000 boliger, top 41, B03) beholdes. Kommunens ressource måles i **boliger**, ikke kvarterer, fordi forebyggelsen (låsetjek, breve, rådgivning) koster pr. husstand. Modellen er nyttig, når de udvalgte kvarterer fanger **flere indbrud pr. dækket bolig** end de simple regler (sidste sæsons rate og sidste sæsons antal), når **samme andel af boligerne** dækkes.
+**Beslutning:** **Vej 1.** Target (rate pr. 1.000 boliger, top 41, B03) beholdes. Kommunens ressource måles i **boliger**, ikke kvarterer, fordi forebyggelsen (låsetjek, breve, rådgivning) koster pr. husstand. Modellen er nyttig, når de udvalgte kvarterer dækker **flere indbrud pr. dækket bolig** end de simple regler (sidste sæsons rate og sidste sæsons antal), når **samme andel af boligerne** dækkes.
 
 **Fakta, I kan bruge** (validering 2021-2022, de 414 kvarterer har 473.497 boliger):
-- Målt i **kvarterer** (41 stk.) fanger antal-reglen flest indbrud (19,9 %), modellerne kun 8,8-10,4 %. Men antal-reglen dækker 15,9 % af boligerne, modellerne 3,8-5,0 %.
+- Målt i **kvarterer** (41 stk.) dækker antal-reglen flest indbrud (19,9 %), modellerne kun 8,8-10,4 %. Men antal-reglen dækker 15,9 % af boligerne, modellerne 3,8-5,0 %.
 - **Indbrud pr. 1.000 dækkede boliger:** modellerne 3,88-4,25, rate-reglen 3,11, antal-reglen 2,32. Hele området: ca. 1,9.
-- **Ved samme andel af boligerne** fanger alle 4 modeller flere indbrud end begge regler, fx ved 10 % af boligerne: modellerne 17,1-18,4 %, rate-reglen 15,8 %, antal-reglen 12,6 %.
+- **Ved samme andel af boligerne** dækker alle 4 modeller flere indbrud end begge regler, fx ved 10 % af boligerne: modellerne 17,1-18,4 %, rate-reglen 15,8 %, antal-reglen 12,6 %.
 - Testdata er ikke rørt. Beslutningen er taget, fordi use casen (pris pr. husstand) passer til boliger, ikke fordi tallene skulle se bedre ud.
 
 **Fravalgt:**
 - **Vej 2, skift target til antal:** ville vælge de største kvarterer og passer ikke til en pris pr. husstand.
 - **Vej 3, beholde alt og kun nævne det som begrænsning:** use case og evaluering ville ikke hænge sammen (L10).
 
-**Hjælpespørgsmål:** Hvorfor er en bolig den rigtige enhed for kommunens ressource? Hvad hvis en del af forebyggelsen (fx belysning) koster pr. kvarter? Hvordan forklarer vi, at antal-reglen fanger flere indbrud i alt? Hvordan sikrede vi, at vi ikke ændrede målet for at få bedre resultater?
+**Hjælpespørgsmål:** Hvorfor er en bolig den rigtige enhed for kommunens ressource? Hvad hvis en del af forebyggelsen (fx belysning) koster pr. kvarter? Hvordan forklarer vi, at antal-reglen dækker flere indbrud i alt? Hvordan sikrede vi, at vi ikke ændrede målet for at få bedre resultater?
 
 **Vores begrundelse (egne ord):**
 > _..._
@@ -214,12 +214,12 @@ Detaljerne står i de enkelte notater i `docs/beslutninger/`. Claude Code tilfø
 ## B08 (del 1): Hvilke metrikker?
 **Rapportafsnit:** Results
 **Beslutning:**
-- **Hovedmål:** gain-kurven med andel af **boliger** på x-aksen, rapporteret ved **10 %** af boligerne (plus 5 % og 20 %), samt **indbrud fanget pr. 1.000 dækkede boliger**.
-- **Støttemål:** AP (PR-AUC), precision@41 og andel af hotspots fanget.
+- **Hovedmål:** gain-kurven med andel af **boliger** på x-aksen, rapporteret ved **10 %** af boligerne (plus 5 % og 20 %), samt **indbrud dækket pr. 1.000 dækkede boliger**.
+- **Støttemål:** AP (PR-AUC), precision@41 og andel af hotspots fundet.
 
 **Fakta, I kan bruge** (validering 2021-2022):
-- Gain-kurven er Coens egen anbefaling til ledere (L9: "capture X % within Y %").
-- Indbrud fanget ved 10 % af boligerne: logistisk regression 18,3 %, random forest 18,3 %, træ 18,4 %, gradient boosting 17,1 %, rate-reglen 15,8 %, antal-reglen 12,6 %.
+- Gain-kurven er Coens egen anbefaling til ledere (L9). Den læses som én sætning: "X % af indbruddene sker inden for Y % af boligerne".
+- Indbrud dækket ved 10 % af boligerne: logistisk regression 18,3 %, random forest 18,3 %, træ 18,4 %, gradient boosting 17,1 %, rate-reglen 15,8 %, antal-reglen 12,6 %.
 - AP var metrikken i GridSearch (B06), så den bliver som støttemål.
 - Med en fast top 41 hænger FP og FN sammen: hvert forkert valgt kvarter tager pladsen fra et hotspot. Derfor er valget mellem precision og recall mindre vigtigt end valget af enhed (boliger).
 - 1 hotspot mere eller mindre ændrer precision@41 med 0,024 pr. sæson. Den er grov.
@@ -311,7 +311,7 @@ Detaljerne står i de enkelte notater i `docs/beslutninger/`. Claude Code tilfø
 **Rapportafsnit:** Results / Discussion
 **Beslutning:**
 - **Egenskab:** herkomst (andel indbyggere med herkomst uden for Europa, KWB 2023, delt i 3 lige store grupper). Indkomst vises ved siden af som kontrol, men afbødes ikke. Bydel bruges ikke.
-- **Kriterium:** TPR pr. gruppe (equal opportunity): andel af gruppens hotspots og indbrud, der fanges ved 10 % af boligerne. Antal vises altid ved siden af (fx "5 af 16").
+- **Kriterium:** TPR pr. gruppe (equal opportunity): andel af gruppens hotspots og indbrud, der dækkes ved 10 % af boligerne. Antal vises altid ved siden af (fx "5 af 16").
 - **Afbødning:** gruppe-kvoter i boligbudgettet. Kvoterne fittes kun på validering og bruges uændret på test. Hovedmålet vises før og efter.
 
 **Fakta, I kan bruge** (validering 2021-2022, før afbødning):
@@ -321,7 +321,7 @@ Detaljerne står i de enkelte notater i `docs/beslutninger/`. Claude Code tilfø
 - At blive udvalgt er en fordel (forebyggelse), men en hotspot-liste kan også stigmatisere (representational harm, L8).
 - Fairness through unawareness virker ikke: modellen bruger ingen herkomstdata, men skævheden opstår alligevel (L8).
 - **Efter afbødning (validering):** kvoterne blev 20 % / 15 % / 65 % af boligbudgettet (lav / mellem / høj andel uden for Europa). TPR-forskellen faldt fra 0,27 til 0,07 (høj andel: 7 af 16 mod 5 af 16 før).
-- **Prisen:** 28,5 færre fangede indbrud pr. sæson (160,5 → 132,0, dvs. 18,2 % → 15,0 %). Det er på niveau med rate-reglen (134,5).
+- **Prisen:** 28,5 færre dækkede indbrud pr. sæson (160,5 → 132,0, dvs. 18,2 % → 15,0 %). Det er på niveau med rate-reglen (134,5).
 - **Ny skævhed på indkomst:** kvarterer med høj indkomst fik fundet 5 af 27 hotspots efter afbødning mod 13 af 27 før, fordi indkomst og herkomst følges ad.
 - Kvoterne er valgt på de samme valideringsdata, så resultatet efter afbødning er optimistisk.
 
@@ -335,7 +335,7 @@ Detaljerne står i de enkelte notater i `docs/beslutninger/`. Claude Code tilfø
 - Kvoter efter herkomst i en kommunal fordelingsregel er juridisk og etisk følsomt (toeslagenaffaire, Selbsts formalism- og solutionism-fælder).
 - Kvoterne bygger på 2 sæsoner med få hotspots og et vendt mønster (drift).
 
-**Hjælpespørgsmål:** Hvorfor equal opportunity og ikke demographic parity, når udvælgelse er en fordel? Hvad kostede afbødningen i fangede indbrud? Ville kommunen kunne bruge en regel med herkomst-kvoter i praksis? Hvad siger det om kvoterne, at mønsteret var vendt mellem træning og validering?
+**Hjælpespørgsmål:** Hvorfor equal opportunity og ikke demographic parity, når udvælgelse er en fordel? Hvad kostede afbødningen i dækkede indbrud? Ville kommunen kunne bruge en regel med herkomst-kvoter i praksis? Hvad siger det om kvoterne, at mønsteret var vendt mellem træning og validering?
 
 **Vores begrundelse (egne ord):**
 > _..._
