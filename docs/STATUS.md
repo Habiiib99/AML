@@ -3,7 +3,7 @@
 > Læs denne fil **først** i hver ny session, sammen med `CLAUDE.md`. Den, der slutter en session, opdaterer den, committer og pusher.
 > Slet den før aflevering (ligesom `CLAUDE.md`).
 
-**Sidst opdateret:** 10.12.2026, af Claude Code (Del A: "captured" → "covered" i final notebook, expl og docs).
+**Sidst opdateret:** 10.12.2026, af Claude Code (Del A: "captured" → "covered"; Del B: forklarede notebooks uddybet).
 
 ---
 
@@ -37,11 +37,21 @@
   - Kun tekst er ændret, ingen logik. Den samlede notebook er kørt fra top til bund (279 s, ingen fejl). Alle validerings- og testtabeller er identiske med kørslen før (sammenlignet celle for celle). Forskelle kun i tidsforbrug ved tuning, saga-støj (feature importance ±0,0001, trænings-AP 0,402/0,403) og linjebrydning i én tabel.
   - Figuren til rapporten (gain-kurve med boliger, test) gemmes nu som PNG: `figures/gain_curve_dwellings_test.png` (200 dpi).
   - expl/03 er kørt igen (samme tal). expl/04: trin 1-8 kørt igen, testen **ikke** kørt igen (kun tekst i outputs omdøbt, figuren taget fra den samlede notebook).
+- **Uddybning af de forklarede notebooks (10.12, Del B), venter på gennemlæsning:**
+  - **Findings (expl/01-04):** alle felter er uddybet til 3-5 sætninger med mærket *"Udkast (AI), skal omskrives med egne ord"*. Observationer = tal og hvad de sammenlignes med. Finding = mønster og en *mulig* forklaring. Betydning = konsekvens for næste trin eller rapporten og et muligt eksamensspørgsmål. **Undtagelse:** expl/02 trin 3 (B03): Habibs egne udkast til Finding og Betydning er ikke rørt, kun Observationer er uddybet.
+  - **Resultater (expl/03 og expl/04):** før hver resultattabel og figur en boks "Hvad leder vi efter?" (13 i expl/03, 34 i expl/04), og efter den "Sådan læses tabellen/figuren" kolonne for kolonne med ét regneeksempel.
+  - **expl/03, nye afsnit:** "Hvad er et godt output?" (5 krav), CV-foldene som tidslinje med analogien om fem gamle eksamenssæt (Luis, L6), den dobbelte gain-figur forklaret (trappe mod glat kurve, flade kurver, hovedpointen), "Hvorfor ser vej 2 bedre ud?" og "Kan vi skifte nu? Nej" i trin 10a, boligtype og adressetæthed i KWB-ablationen. Kategori 1.1.1 er tjekket i 47022NED's metadata: indbrud og forsøg i selve boligen. 1.1.2 (*box/garage/schuur*) er en separat kategori og ikke med.
+  - **Ny fakta-celle i expl/03 (kun validering):** 21 af 73 hotspots (28,8 %) havde 0 indbrud sidste sæson (14 af 37 i 2021, 7 af 36 i 2022). Det forklarer, hvorfor rate-reglens kurve er flad og hopper op ved 1,0.
+  - **"Dækket" forklaret** i expl/03, expl/04 og expl/05: dækket er ikke fanget og ikke forhindret. Forhindrede ≈ dækkede x effekt (18,3 % x 26 % ≈ 4,8 %).
+  - **expl/02 (B9):** hver lag-feature har nu hvad den måler, et eksempel med `BU0363FD03` i sæson 2015 og hvorfor den kunne hænge sammen med næste sæson (Johnson & Bowers 2004). Ny eksempel-celle: bydel F's rate i 2014 = 9,11.
+  - **expl/05** er opdateret med ordvalget, "dækket", vej 1/2, "Hvad er et godt output?", nye begrænsninger og nye eksamensspørgsmål.
+  - expl/01-03 er kørt fra top til bund uden fejl (samme tal). expl/04: trin 1-8 kørt igen, testen **ikke** kørt igen. Ingen nye beregninger på testsæsonerne. `data/` er uændret.
 - **`expl/05_overblik.ipynb`** er lavet: den røde tråd, beslutningerne, begrænsninger og alle eksamensspørgsmål samlet. Ingen kode og ingen fortolkning af test.
 - **Venter på gruppen:** rapporten. Aflevering 11.12.2026 kl. 12:00.
 
 ## 2. Næste skridt
 
+0. **Merge `claude/expl-rewrite` før afleveringen.** Den indeholder nu også ændringer i `notebooks/AML_group14_final.ipynb` (ordvalg og PNG-figuren). Habib læser expl/01-05 igennem og omskriver udkastene.
 1. Gruppen tjekker, at tallene i rapporten passer med tillægget i den samlede notebook, og udfylder pladsholderne (sæsonvalget i A3 og Appendix 7).
 2. Rapporten skrives (findings og begrundelser med egne ord).
 3. Pull requests for iteration 2-6 merges.
