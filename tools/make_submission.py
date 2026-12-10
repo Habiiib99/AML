@@ -47,6 +47,34 @@ This notebook contains only what the report uses and runs from top to bottom (Ru
 **Reading guide:** labels in brackets such as (B03) mark where one of the project's modelling decisions B01-B12 is implemented;
 the report explains each decision. L1-L10 refer to the course lectures."""
 
+HOW_TO = """## How to run, data sources and outputs
+
+**How to run.** The notebook uses relative paths. Put it in a subfolder next to a `data` folder:
+
+```
+project/
+├── notebook/        <- this notebook
+├── data/
+│   ├── raw/         <- the three saved CBS extracts (below)
+│   └── processed/   <- model_table.csv (used for one check in A7); the notebook also writes fairness_quotas_origin.csv here
+└── figures/         <- created by the notebook (gain curve for the report)
+```
+
+Files that must be in `data/raw/`:
+- `47022NED_burglary_monthly_amsterdam.csv.gz`: registered residential burglaries per neighbourhood per month, Amsterdam
+- `85618NED_kwb2023_amsterdam.csv`: KWB 2023 (dwellings, origin, income, KWB features)
+- `86165NED_kwb2025_amsterdam.csv`: KWB 2025 (only for the robustness check in Appendix 2)
+
+Then choose Run All (about 5 minutes).
+
+**Data sources.**
+- Burglaries: Politie / CBS table 47022NED, [OData feed](https://dataderden.cbs.nl/ODataFeed/OData/47022NED), category `1.1.1` (residential burglary including attempts), Amsterdam (`BU0363`). The saved copy was downloaded on 6 November 2026.
+- Neighbourhood figures: CBS *Kerncijfers wijken en buurten 2023*, table 85618NED, [OData feed](https://opendata.cbs.nl/ODataFeed/odata/85618NED). The saved copies of KWB 2023 and KWB 2025 (86165NED) were downloaded on 27 November 2026.
+
+CBS revises its tables, so a new download can give slightly different numbers. The saved copies make the results repeatable.
+
+**Outputs.** The notebook was run once from top to bottom with these files. The outputs shown below are from that run and are the results reported. It has not been re-run since."""
+
 TEST_NOTE = ("The test results in this part come from the project's single, pre-approved test run (27 November 2026). "
              "No choice was changed after seeing them.")
 
@@ -98,6 +126,8 @@ cells = sub["cells"]
 # 1. New anonymous introduction
 assert text(cells[0]).startswith("# AML group 14")
 set_text(cells[0], INTRO)
+
+cells.insert(0, {"cell_type": "markdown", "metadata": {}, "source": HOW_TO.splitlines(keepends=True)})
 
 # 2. Exact replacements in markdown and code comments
 for start, old, new in REPLACEMENTS:
