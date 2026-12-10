@@ -46,6 +46,7 @@
   - **expl/02 (B9):** hver lag-feature har nu hvad den måler, et eksempel med `BU0363FD03` i sæson 2015 og hvorfor den kunne hænge sammen med næste sæson (Johnson & Bowers 2004). Ny eksempel-celle: bydel F's rate i 2014 = 9,11.
   - **expl/05** er opdateret med ordvalget, "dækket", vej 1/2, "Hvad er et godt output?", nye begrænsninger og nye eksamensspørgsmål.
   - expl/01-03 er kørt fra top til bund uden fejl (samme tal). expl/04: trin 1-8 kørt igen, testen **ikke** kørt igen. Ingen nye beregninger på testsæsonerne. `data/` er uændret.
+- **Habibs rettelser til expl/03 (10.12, eftermiddag):** konkret fravalg af KNN (k = 10 giver kun 11 mulige sandsynligheder, regneeksempel) og neurale net (3.312 rækker, 320 hotspots, Grinsztajn et al. 2022, som ikke er pensum), rå værdi mod percentil (39 % = 0,82, median 3 %) med en generel note om `_pct`-kolonner, CBS' definitioner af *eengezinswoning* (s. 14) og *omgevingsadressendichtheid* (s. 30) fra *Toelichting variabelen KWB 2025*, og et eget afsnit om runde 1 og runde 2 før trin 7. expl/02 trin 6 (Fakta 4): Spearman forklaret med et eksempel med 4 kvarterer. expl/05 opdateret. Bemærk: Toelichting-PDF'en ligger i Overførsler, ikke i kursusmappen.
 - **`expl/05_overblik.ipynb`** er lavet: den røde tråd, beslutningerne, begrænsninger og alle eksamensspørgsmål samlet. Ingen kode og ingen fortolkning af test.
 - **Venter på gruppen:** rapporten. Aflevering 11.12.2026 kl. 12:00.
 
